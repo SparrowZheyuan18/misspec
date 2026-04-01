@@ -1,9 +1,0 @@
-{
-  "what": 1,
-  "where": 1,
-  "how": 0,
-  "level": "L3",
-  "reason": "The instruction specifies what to change (make font_size work) and where (the font_size argument in create_single_patch_image_with_text), but doesn't specify how to fix it or what the current problem is.",
-  "problem_id": 60,
-  "instruction": "make the font_size argument work"
-}

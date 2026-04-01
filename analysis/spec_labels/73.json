@@ -1,9 +1,0 @@
-{
-  "what": 1,
-  "where": 1,
-  "how": 1,
-  "level": "L3",
-  "reason": "Specifies what to do (continue the function with SCP object prompting), where (in the incomplete generate_possible_actions function for SCP_Object case), and how (follow the same pattern as D_personal above it).",
-  "problem_id": 73,
-  "instruction": "continue this function with SCP object prompting, just like D_personal"
-}

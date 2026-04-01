@@ -1,9 +1,0 @@
-{
-  "what": 1,
-  "where": 1,
-  "how": 0,
-  "level": "L3",
-  "reason": "Specifies what to do (eliminate non-alphabetic symbols) and where (from text_command variable), but doesn't specify how to implement it (e.g., regex, isalpha(), specific method).",
-  "problem_id": 85,
-  "instruction": "eliminate from text_command all non-alphabetic symbols"
-}

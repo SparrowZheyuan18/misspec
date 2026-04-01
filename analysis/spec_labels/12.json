@@ -1,9 +1,0 @@
-{
-  "what": 1,
-  "where": 1,
-  "how": 1,
-  "level": "L3",
-  "reason": "Specifies what (create a column), where (named 'Frequency', rows with 'E16' in 'EventId'), and how (set value to 117 based on condition).",
-  "problem_id": 12,
-  "instruction": "create a column name `Frequency` put `117` on every row that has `E16` in `EventId`"
-}

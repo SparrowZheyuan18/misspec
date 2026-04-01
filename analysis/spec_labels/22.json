@@ -1,9 +1,0 @@
-{
-  "what": 0,
-  "where": 0,
-  "how": 0,
-  "level": "L1",
-  "reason": "The instruction 'finish the function' is completely generic and provides no information about what algorithm or approach to implement for this sliding window problem.",
-  "problem_id": 22,
-  "instruction": "finish the function"
-}

@@ -1,9 +1,0 @@
-{
-  "what": 0,
-  "where": 0,
-  "how": 0,
-  "level": "L1",
-  "reason": "The instruction 'do this' is completely vague with no indication of what change is needed, where to make it, or how to implement it.",
-  "problem_id": 28,
-  "instruction": "do this"
-}

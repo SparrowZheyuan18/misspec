@@ -1,9 +1,0 @@
-{
-  "what": 0,
-  "where": 0,
-  "how": 0,
-  "level": "L1",
-  "reason": "The instruction 'fix and init' is too vague - it doesn't specify what needs to be fixed or what needs to be initialized.",
-  "problem_id": 64,
-  "instruction": "fix and init"
-}

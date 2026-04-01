@@ -1,9 +1,0 @@
-{
-  "what": 0,
-  "where": 0,
-  "how": 0,
-  "level": "L1",
-  "reason": "This is just a raw error traceback with no instruction about what change to make or how to fix the shape mismatch.",
-  "problem_id": 36,
-  "instruction": "theta -= alpha * gradient ValueError: non-broadcastable output operand with shape (2,1) doesn't match the broadcast shape (2,3)"
-}

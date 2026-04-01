@@ -1,9 +1,0 @@
-{
-  "what": 1,
-  "where": 1,
-  "how": 1,
-  "level": "L3",
-  "reason": "Specifies what to change (replace p-value check), where (the binomial test assertion), and how (check if within 2% of 50%).",
-  "problem_id": 37,
-  "instruction": "Rather than checking p value, just check if it's within 2% of 50%"
-}

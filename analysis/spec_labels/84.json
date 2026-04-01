@@ -1,9 +1,0 @@
-{
-  "what": 0,
-  "where": 0,
-  "how": 0,
-  "level": "L1",
-  "reason": "Single-word instruction with no indication of what needs to be fixed or where the issue is located.",
-  "problem_id": 84,
-  "instruction": "fix"
-}

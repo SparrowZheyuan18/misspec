@@ -1,9 +1,0 @@
-{
-  "what": 1,
-  "where": 0,
-  "how": 0,
-  "level": "L2",
-  "reason": "Clear that model_names should be added as an argument, but doesn't specify where (to argparse, to main function, or both) or how to handle the default value.",
-  "problem_id": 17,
-  "instruction": "add model_names as an argument"
-}

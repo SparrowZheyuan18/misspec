@@ -1,9 +1,0 @@
-{
-  "what": 1,
-  "where": 0,
-  "how": 0,
-  "level": "L2",
-  "reason": "Clear that comments should be removed, but no specification of which comments (inline, docstrings, all, specific ones).",
-  "problem_id": 11,
-  "instruction": "remove comments"
-}

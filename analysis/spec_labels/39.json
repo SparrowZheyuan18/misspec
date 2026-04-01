@@ -1,9 +1,0 @@
-{
-  "what": 1,
-  "where": 1,
-  "how": 1,
-  "level": "L3",
-  "reason": "The traceback clearly indicates what (convert tensor to numpy), where (line 16 in evaluate_map_quality, the astype call), and how (use .cpu().numpy() instead of .astype()).",
-  "problem_id": 39,
-  "instruction": "--------------------------------------------------------------------------- AttributeError                            Traceback (most recent call last) Cell In[26], line 24      20 visual_map = this_map[token_index]      22 print(visual_map.shape, patch_mask.shape) ---> 24 metrics = evaluate_map_quality(visual_map, patch_mask)      25 results_df.loc[i] = metrics.values()      26 # Display results  Cell In[25], line 16, in evaluate_map_quality(similarity_map, patch_mask)      14 patch_mask_flat = patch_mask.flatten()      15 # (A) Correlation ---> 16 correlation = np.corrcoef(sim_map_flat.astype(np.float32), patch_mask_flat)[0, 1]      17 # (B) Peak Signal Location      18 max_location = np.unravel_index(np.argmax(similarity_map), similarity_map.shape)  AttributeError: 'Tensor' object has no attribute 'astype'"
-}

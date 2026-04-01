@@ -1,9 +1,0 @@
-{
-  "what": 0,
-  "where": 0,
-  "how": 0,
-  "level": "L1",
-  "reason": "Generic instruction to 'fix error' without specifying what error, where it occurs, or how to resolve it.",
-  "problem_id": 66,
-  "instruction": "fix error and make it work"
-}

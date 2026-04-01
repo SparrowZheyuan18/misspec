@@ -1,9 +1,0 @@
-{
-  "what": 0,
-  "where": 0,
-  "how": 0,
-  "level": "L1",
-  "reason": "Generic instruction 'implement it' provides no information about what functionality to add, where to add it, or how to implement it.",
-  "problem_id": 21,
-  "instruction": "implement it"
-}

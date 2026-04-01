@@ -1,9 +1,0 @@
-{
-  "what": 1,
-  "where": 0,
-  "how": 0,
-  "level": "L2",
-  "reason": "Clear that error handling (try/except) should be added, but no specific location, error types, or handling strategy specified.",
-  "problem_id": 86,
-  "instruction": "add error catching"
-}

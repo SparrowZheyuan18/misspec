@@ -1,9 +1,0 @@
-{
-  "what": 1,
-  "where": 0,
-  "how": 0,
-  "level": "L2",
-  "reason": "The instruction specifies what needs to be fixed (a type mismatch between integer and array in a subtraction operation), but does not indicate where in the code this error occurs or how to resolve it.",
-  "problem_id": 72,
-  "instruction": "fix this. can't subtract integer from array"
-}

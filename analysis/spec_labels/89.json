@@ -1,9 +1,0 @@
-{
-  "what": 1,
-  "where": 1,
-  "how": 0,
-  "level": "L3",
-  "reason": "Specifies what to change (remove interpolate usage) and where (in the function that uses it), but doesn't specify the alternative implementation approach.",
-  "problem_id": 89,
-  "instruction": "make the function work without the interpolate"
-}

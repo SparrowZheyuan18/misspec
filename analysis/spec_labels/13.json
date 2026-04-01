@@ -1,9 +1,0 @@
-{
-  "what": 0,
-  "where": 0,
-  "how": 0,
-  "level": "L1",
-  "reason": "Raw error message with no explanation of what needs to be fixed, where the issue is in the code, or how to resolve it.",
-  "problem_id": 13,
-  "instruction": "An error occurred: Extra data: line 2 column 1 (char 101)"
-}

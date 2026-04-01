@@ -1,9 +1,0 @@
-{
-  "what": 1,
-  "where": 1,
-  "how": 0,
-  "level": "L3",
-  "reason": "Specifies what to modify (the cmap) and where (in the context of matching displayed values to text on raw map), but doesn't specify how to achieve the normalization or value range adjustment needed.",
-  "problem_id": 33,
-  "instruction": "modify the cmap so the displayed values are the same as the text displayed on the raw map."
-}

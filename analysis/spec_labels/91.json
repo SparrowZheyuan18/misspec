@@ -1,9 +1,0 @@
-{
-  "what": 0,
-  "where": 0,
-  "how": 0,
-  "level": "L1",
-  "reason": "This is a question asking for diagnosis with no indication of what needs to be changed, where, or how.",
-  "problem_id": 91,
-  "instruction": "whats wrong?"
-}

@@ -1,9 +1,0 @@
-{
-  "what": 1,
-  "where": 1,
-  "how": 1,
-  "level": "L3",
-  "reason": "Specifies what to do (throw 429 error and delete from cache), where (when auth in cache but vqd['vqd'] is empty), and how (specific error code 429 with conversation limit message).",
-  "problem_id": 103,
-  "instruction": "if auth in cache but vqd['vqd'] is empty throw 429 error conversation limit and delete from cache"
-}

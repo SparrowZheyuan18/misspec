@@ -1,9 +1,0 @@
-{
-  "what": 1,
-  "where": 0,
-  "how": 0,
-  "level": "L2",
-  "reason": "Clear that streaming functionality should be added (what), but no specific location in the code or implementation approach is indicated (where/how).",
-  "problem_id": 35,
-  "instruction": "Can you edit this to work with streaming responses?"
-}

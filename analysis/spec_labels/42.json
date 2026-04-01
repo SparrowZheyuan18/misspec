@@ -1,9 +1,0 @@
-{
-  "what": 1,
-  "where": 0,
-  "how": 0,
-  "level": "L2",
-  "reason": "Clear that parallel execution is needed, but doesn't specify which part of the code (the for loop over providers) or how to implement it (asyncio.gather, ThreadPoolExecutor, etc.).",
-  "problem_id": 42,
-  "instruction": "run these in parallel"
-}

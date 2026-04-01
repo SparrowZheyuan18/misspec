@@ -1,9 +1,0 @@
-{
-  "what": 0,
-  "where": 0,
-  "how": 0,
-  "level": "L1",
-  "reason": "Single-word instruction with no indication of what bug exists, where it is located, or how to fix it.",
-  "problem_id": 53,
-  "instruction": "debug"
-}

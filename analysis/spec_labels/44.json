@@ -1,9 +1,0 @@
-{
-  "what": 1,
-  "where": 1,
-  "how": 0,
-  "level": "L3",
-  "reason": "Specifies what to change (add candlestick variation simulation) and where (in the Stock class, during strategy.next(i) calls), but lacks implementation details like the type/magnitude of random variation, how to generate it, or how to temporarily modify then restore values.",
-  "problem_id": 44,
-  "instruction": "I want to modify this class to introduce candlestick variation for every candlestick being run through the strategy. For the \"current\" candlestick i, I want to introduce random variation on the high, low, close, and volume attributes of each candlestick as it is being \"generated\" by market activity. I want to run this data through the strategy `n` times (configurable). `strategy.next(i)` should be called once per simulated value. After simulated variations, I want the candlestick to take on the \"final\" values, which would be the original values before simulations. The actual dataframe on the stock should change."
-}

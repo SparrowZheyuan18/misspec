@@ -1,9 +1,0 @@
-{
-  "what": 1,
-  "where": 0,
-  "how": 0,
-  "level": "L2",
-  "reason": "The instruction clearly states what needs to change (rewrite asynchronously to synchronously), but provides no specific location or implementation details about which async functions to convert or how to handle the conversion.",
-  "problem_id": 98,
-  "instruction": "\u043f\u0435\u0440\u0435\u043f\u0438\u0448\u0438 \u0441\u0438\u043d\u0445\u0440\u043e\u043d\u043d\u043e"
-}

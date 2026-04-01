@@ -1,9 +1,0 @@
-{
-  "what": 1,
-  "where": 0,
-  "how": 1,
-  "level": "L3",
-  "reason": "Specifies what to do (retry on error) and how (wait 61 seconds), but doesn't indicate which error or where in the code to add the retry logic.",
-  "problem_id": 57,
-  "instruction": "on error try again in 61 seconds"
-}

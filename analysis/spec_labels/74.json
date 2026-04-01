@@ -1,9 +1,0 @@
-{
-  "what": 1,
-  "where": 0,
-  "how": 0,
-  "level": "L2",
-  "reason": "Clear that a numpy format check should be added, but no specific location in the code or implementation details (e.g., using isinstance or hasattr) are provided.",
-  "problem_id": 74,
-  "instruction": "add a check to avoid this operation if it is already a numpy format"
-}

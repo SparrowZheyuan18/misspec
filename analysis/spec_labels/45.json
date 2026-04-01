@@ -1,9 +1,0 @@
-{
-  "what": 0,
-  "where": 0,
-  "how": 0,
-  "level": "L1",
-  "reason": "Single-word instruction 'remove' with no indication of what to remove, where to remove it from, or how to handle the removal.",
-  "problem_id": 45,
-  "instruction": "remove"
-}

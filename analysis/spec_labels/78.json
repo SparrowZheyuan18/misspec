@@ -1,9 +1,0 @@
-{
-  "what": 1,
-  "where": 1,
-  "how": 1,
-  "level": "L3",
-  "reason": "Specifies what (join cameras and areas tables), where (after createCamera function), and how (using raw query with specific join condition cameras.area_id = areas.id and selecting all camera fields plus area_name).",
-  "problem_id": 78,
-  "instruction": "after createCamera , I want to get all fields on cameras and area_name on areas to res . join 2 table: cameras and areas by cameras.area_id = areas.id . using raw query"
-}

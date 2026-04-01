@@ -1,9 +1,0 @@
-{
-  "what": 1,
-  "where": 1,
-  "how": 1,
-  "level": "L3",
-  "reason": "Specifies what to change (make 'this' the number of columns), where (implicitly the hardcoded '2' in the function that processes results_df), and how (use results_df.shape[1] or len(results_df.columns) with pandas-focused style).",
-  "problem_id": 29,
-  "instruction": "make this the number of columns in results_df and adopt a more pandas focused style."
-}

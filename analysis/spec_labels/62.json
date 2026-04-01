@@ -1,9 +1,0 @@
-{
-  "what": 0,
-  "where": 0,
-  "how": 0,
-  "level": "L1",
-  "reason": "Raw traceback with no explicit instruction about what change to make, just an error message indicating a variable ordering issue.",
-  "problem_id": 62,
-  "instruction": "fix the error: Traceback (most recent call last):   File \"d:\\Python Projects\\Learning 14\\main.py\", line 4, in <module>     gui_loader.create_paint_canvas() # Runs the create_paint_canvas function from gui_loader.py     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"d:\\Python Projects\\Learning 14\\gui_loader.py\", line 40, in create_paint_canvas     eraser_btn = tk.Button(toolbar, text=\"Eraser\", command=ereaser)                                                            ^^^^^^^ UnboundLocalError: cannot access local variable 'ereaser' where it is not associated with a value"
-}

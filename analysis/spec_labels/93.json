@@ -1,9 +1,0 @@
-{
-  "what": 1,
-  "where": 0,
-  "how": 0,
-  "level": "L2",
-  "reason": "Clear that code should be wrapped into a function, but no specification of which parts, function signature, parameters, or what should remain outside.",
-  "problem_id": 93,
-  "instruction": "refactor this into a function"
-}

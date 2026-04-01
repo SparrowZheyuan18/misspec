@@ -1,9 +1,0 @@
-{
-  "what": 1,
-  "where": 1,
-  "how": 0,
-  "level": "L3",
-  "reason": "Specifies what to change (generate user-agent table and randomize selection) and where (fetch_vqd function and its return value), but lacks implementation details like table structure, randomization method, or how to integrate the new return format.",
-  "problem_id": 100,
-  "instruction": "Generate table of valid user-agent str for mac/win/linux broswers and peek random each fetch call and return {vqd:,user-agent:}]"
-}

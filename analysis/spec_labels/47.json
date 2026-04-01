@@ -1,9 +1,0 @@
-{
-  "what": 1,
-  "where": 1,
-  "how": 1,
-  "level": "L3",
-  "reason": "Specifies what to add (inter-candlestick variation with configurable samples), where (in the run() method), and how (modify dataframe during sampling, call strategy.next(i) for each sample, vary high/low/close/volume, restore original values after completion).",
-  "problem_id": 47,
-  "instruction": "I want to update the `run()` method to include inter-candlestick variation. This is to simulate a real-world scenario, where the last candlestick in a stock is in-progress. For every \"day\" (or candlestick), there should be a configurable number of \"samples\" taken on the last candlestick, where the high, low, close, and volume vary as time goes on. The `strategy.next(i)` should be called for each sample. The actual dataframe on the stock should be modified during sampling, but after \"completing\" the candle it should match the original (completed) values and shouldn't change"
-}

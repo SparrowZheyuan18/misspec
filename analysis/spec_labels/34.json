@@ -1,9 +1,0 @@
-{
-  "what": 1,
-  "where": 0,
-  "how": 0,
-  "level": "L2",
-  "reason": "Clear that a differentiation function for softmax should be added, but no specification of where to add it (as a method, standalone function, etc.) or how to implement the derivative.",
-  "problem_id": 34,
-  "instruction": "add a function to differentiate the softmax function"
-}

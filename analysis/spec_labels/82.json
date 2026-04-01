@@ -1,9 +1,0 @@
-{
-  "what": 1,
-  "where": 1,
-  "how": 1,
-  "level": "L3",
-  "reason": "Specifies what to change (add parameters to test), where (the Default.args object), and how (exact parameter names and values provided).",
-  "problem_id": 82,
-  "instruction": "Please make this Storybook test include the parameters: name=\"Alfonse\", level=40, \"Folkvangr\", wpn=50, atk=50, spd=50, def=30, res=30"
-}

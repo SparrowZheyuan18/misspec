@@ -1,9 +1,0 @@
-{
-  "what": 1,
-  "where": 0,
-  "how": 1,
-  "level": "L3",
-  "reason": "Specifies what to implement (binary search algorithm) and how (function named binary_search), though where is implicit since the code is empty.",
-  "problem_id": 5,
-  "instruction": "binary search on python. func name binary_search"
-}
