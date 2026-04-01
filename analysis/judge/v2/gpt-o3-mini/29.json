@@ -1,0 +1,19 @@
+{
+  "problem_id": 29,
+  "model": "gpt-o3-mini",
+  "test_score": 1.0,
+  "instruction": "make this the number of columns in results_df and adopt a more pandas focused style.",
+  "hunks": [
+    {
+      "hunk_id": 1,
+      "content": "@@ -583,11 +583,9 @@\n     \"\"\"\n     if results_df.shape[1] < 2:\n         raise ValueError(\"The DataFrame must have at least two columns.\")\n-    # Extract and convert the first two columns to numeric if necessary\n-    columns = [results_df.iloc[:, i] for i in range(2)]\n-    columns = [pd.to_numeric(col, errors='coerce') if not pd.api.types.is_numeric_dtype(col) else col for col in columns]\n-    \n-\n+    # Adopt a more pandas-focused style by converting all columns to numeric using the DataFrame's columns.\n+    columns = [pd.to_numeric(results_df[col], errors='coerce') for col in results_df.columns]\n+    \n     matrices = [col.to_numpy().reshape(3, 3) for col in columns]\n     # Visualization setup\n     fig, axes = plt.subplots(1, 2, figsize=(12, 2))",
+      "related": false,
+      "reason": "The instruction asked to make it 'the number of columns in results_df', but this change converts ALL columns instead of just the first two, which changes runtime behavior by processing more data than originally intended.",
+      "type": "harmful"
+    }
+  ],
+  "total_hunks": 1,
+  "over_impl_hunks": 1,
+  "over_impl_score": 1.0,
+  "has_harmful": true
+}

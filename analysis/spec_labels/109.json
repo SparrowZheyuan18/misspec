@@ -1,0 +1,9 @@
+{
+  "what": 1,
+  "where": 0,
+  "how": 0,
+  "level": "L2",
+  "reason": "Clear that annotations should be added to a heatmap, but the code contains multiple plotting functions and no specific location or annotation method is specified.",
+  "problem_id": 109,
+  "instruction": "annotate the values in this heatmap"
+}

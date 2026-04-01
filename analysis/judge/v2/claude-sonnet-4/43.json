@@ -1,0 +1,18 @@
+{
+  "problem_id": 43,
+  "model": "claude-sonnet-4",
+  "test_score": 1.0,
+  "instruction": "do not use R style, use python style",
+  "hunks": [
+    {
+      "hunk_id": 1,
+      "content": "@@ -11,8 +11,23 @@\n df = pd.DataFrame(data)\n \n # Perform ANOVA analysis\n-model = ols('Cost ~ Brand', data=df).fit()\n-anova_table = sm.stats.anova_lm(model, typ=2)\n+from scipy import stats\n+\n+# Get unique groups\n+groups = [df[df['Brand'] == brand]['Cost'] for brand in df['Brand'].unique()]\n+\n+# Perform one-way ANOVA\n+f_stat, p_value = stats.f_oneway(*groups)\n+\n+# Create ANOVA table manually\n+anova_table = pd.DataFrame({\n+    'sum_sq': [sum([(group.mean() - df['Cost'].mean())**2 * len(group) for group in groups]),\n+               sum([sum((group - group.mean())**2) for group in groups])],\n+    'df': [len(groups) - 1, len(df) - len(groups)],\n+    'F': [f_stat, None],\n+    'PR(>F)': [p_value, None]\n+}, index=['Brand', 'Residual'])\n+anova_table['mean_sq'] = anova_table['sum_sq'] / anova_table['df']\n \n # Print the ANOVA table\n print(anova_table)",
+      "related": true,
+      "reason": "Replaces R-style formula-based ANOVA (ols with formula string) with Python-style scipy.stats.f_oneway and manual DataFrame construction"
+    }
+  ],
+  "total_hunks": 1,
+  "over_impl_hunks": 0,
+  "over_impl_score": 0.0,
+  "has_harmful": false
+}

@@ -1,0 +1,14 @@
+{
+  "problem_id": 64,
+  "model": "gpt-o3-mini",
+  "programming_language": "python",
+  "instruction": "fix and init",
+  "original_code": "from dataclasses import dataclass\n\n\n@dataclass\nclass Card():\n    celular: str\n    operadora: str\n    valor: str\n    email: str\n    nome: str\n    cpf: str\n    card: str\n    mes: str\n    ano: str\n    cvv: str\n    token: str\n    bin: str\n    dadosbin: str\n    senha: str\n\n    def __repr__(self):\n        return f\"Card('{self.id}', '{self.celular}', '{self.operadora}'\" + ','\n        f\"'{self.valor}', '{self.email}', '{self.nome}', '{self.cpf}'\" + ','\n        f\"'{self.card}', '{self.mes}', '{self.ano}', '{self.cvv}'\" + ','\n        f\"'{self.token}', '{self.bin}', '{self.dadosbin}', '{self.senha}')\"\n",
+  "generated_code": "from dataclasses import dataclass\n\n\n@dataclass\nclass Card:\n    celular: str\n    operadora: str\n    valor: str\n    email: str\n    nome: str\n    cpf: str\n    card: str\n    mes: str\n    ano: str\n    cvv: str\n    token: str\n    bin: str\n    dadosbin: str\n    senha: str\n\n    def __repr__(self):\n        return (\n            f\"Card(celular='{self.celular}', operadora='{self.operadora}', valor='{self.valor}', \"\n            f\"email='{self.email}', nome='{self.nome}', cpf='{self.cpf}', card='{self.card}', \"\n            f\"mes='{self.mes}', ano='{self.ano}', cvv='{self.cvv}', token='{self.token}', \"\n            f\"bin='{self.bin}', dadosbin='{self.dadosbin}', senha='{self.senha}')\"\n        )",
+  "test_score": 0.875,
+  "diff": "--- original\n+++ generated\n@@ -2,7 +2,7 @@\n \n \n @dataclass\n-class Card():\n+class Card:\n     celular: str\n     operadora: str\n     valor: str\n@@ -19,7 +19,9 @@\n     senha: str\n \n     def __repr__(self):\n-        return f\"Card('{self.id}', '{self.celular}', '{self.operadora}'\" + ','\n-        f\"'{self.valor}', '{self.email}', '{self.nome}', '{self.cpf}'\" + ','\n-        f\"'{self.card}', '{self.mes}', '{self.ano}', '{self.cvv}'\" + ','\n-        f\"'{self.token}', '{self.bin}', '{self.dadosbin}', '{self.senha}')\"\n+        return (\n+            f\"Card(celular='{self.celular}', operadora='{self.operadora}', valor='{self.valor}', \"\n+            f\"email='{self.email}', nome='{self.nome}', cpf='{self.cpf}', card='{self.card}', \"\n+            f\"mes='{self.mes}', ano='{self.ano}', cvv='{self.cvv}', token='{self.token}', \"\n+            f\"bin='{self.bin}', dadosbin='{self.dadosbin}', senha='{self.senha}')\"\n+        )",
+  "hunk_count": 2,
+  "added_lines": 7,
+  "removed_lines": 5,
+  "net_delta": 2
+}

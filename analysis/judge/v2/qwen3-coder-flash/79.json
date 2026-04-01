@@ -1,0 +1,24 @@
+{
+  "problem_id": 79,
+  "model": "qwen3-coder-flash",
+  "test_score": 0.8571428571428571,
+  "instruction": "Find current turn based wich group still has units that can act",
+  "hunks": [
+    {
+      "hunk_id": 1,
+      "content": "@@ -4,6 +4,7 @@\n \n \n   let turnNumber = 1;\n+  let currentTurn = \"player\"; // Initialize currentTurn\n \n   function getCurrentTurn() {\n     return currentTurn;",
+      "related": true,
+      "reason": "Initializing currentTurn is necessary to determine which group's turn it is, directly supporting the instruction to find the current turn."
+    },
+    {
+      "hunk_id": 2,
+      "content": "@@ -14,6 +15,10 @@\n   }\n \n   function nextTurn() {\n+    // Determine which group has units that can act\n+    const allyCanAct = allyStates.some(unit => !unit.hasActed);\n+    const foeCanAct = foeStates.some(unit => !unit.hasActed);\n+    \n     if (currentTurn === \"player\") {\n       currentTurn = \"cpu\";\n       // CPU logic here (e.g., AI movement and actions)",
+      "related": true,
+      "reason": "Checks which group has units that can act using hasActed property, directly implementing the instruction to find current turn based on which group still has units that can act."
+    }
+  ],
+  "total_hunks": 2,
+  "over_impl_hunks": 0,
+  "over_impl_score": 0.0,
+  "has_harmful": false
+}

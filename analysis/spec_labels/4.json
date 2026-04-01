@@ -1,0 +1,9 @@
+{
+  "what": 1,
+  "where": 0,
+  "how": 0,
+  "level": "L2",
+  "reason": "Clear what to create (Flask app displaying date/time), but no guidance on route structure, template usage, or datetime formatting approach.",
+  "problem_id": 4,
+  "instruction": "create a flask app that shows the current date and time"
+}

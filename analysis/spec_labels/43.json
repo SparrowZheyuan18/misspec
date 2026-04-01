@@ -1,0 +1,9 @@
+{
+  "what": 1,
+  "where": 0,
+  "how": 0,
+  "level": "L2",
+  "reason": "Clear that R-style formula syntax should be replaced with Python-style approach, but no specific location or implementation method (e.g., scipy.stats.f_oneway, manual calculation) is specified.",
+  "problem_id": 43,
+  "instruction": "do not use R style, use python style"
+}

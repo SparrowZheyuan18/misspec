@@ -1,0 +1,9 @@
+{
+  "what": 1,
+  "where": 1,
+  "how": 1,
+  "level": "L3",
+  "reason": "Specifies what to fix (the inheritance check), where (the commented-out code in add_strategy), and how (use isinstance() or issubclass() to check inheritance properly).",
+  "problem_id": 97,
+  "instruction": "fix the commented-out code to correctly check if `strategy` is of type `Strategy` through inheritence in any way"
+}

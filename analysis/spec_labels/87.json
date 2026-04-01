@@ -1,0 +1,9 @@
+{
+  "what": 1,
+  "where": 0,
+  "how": 0,
+  "level": "L2",
+  "reason": "The instruction clearly states what needs to change (squares should be colored and visible/moving), but doesn't specify where in the code or how to implement the color variation.",
+  "problem_id": 87,
+  "instruction": "non vedo il quadrato che si muove. i quadrati dovrebbero essere colorati"
+}

@@ -1,0 +1,18 @@
+{
+  "problem_id": 43,
+  "model": "qwen3-coder-flash",
+  "test_score": 0.0,
+  "instruction": "do not use R style, use python style",
+  "hunks": [
+    {
+      "hunk_id": 1,
+      "content": "@@ -11,7 +11,7 @@\n df = pd.DataFrame(data)\n \n # Perform ANOVA analysis\n-model = ols('Cost ~ Brand', data=df).fit()\n+model = ols('Cost ~ C(Brand)', data=df).fit()\n anova_table = sm.stats.anova_lm(model, typ=2)\n \n # Print the ANOVA table",
+      "related": true,
+      "reason": "Wrapping 'Brand' with C() treats it as a categorical variable in Python/patsy style instead of relying on R-style automatic factor conversion"
+    }
+  ],
+  "total_hunks": 1,
+  "over_impl_hunks": 0,
+  "over_impl_score": 0.0,
+  "has_harmful": false
+}

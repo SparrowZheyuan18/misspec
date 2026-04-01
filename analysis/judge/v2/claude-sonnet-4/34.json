@@ -1,0 +1,31 @@
+{
+  "problem_id": 34,
+  "model": "claude-sonnet-4",
+  "test_score": 0.75,
+  "instruction": "add a function to differentiate the softmax function",
+  "hunks": [
+    {
+      "hunk_id": 1,
+      "content": "@@ -1,4 +1,6 @@\n import math\n+import numpy as np\n+\n class Value:\n     \"\"\" stores a single scalar value and its gradient \"\"\"\n ",
+      "related": true,
+      "reason": "Imports numpy which is necessary for the softmax function implementation that uses np.array, np.exp, np.max, and np.sum"
+    },
+    {
+      "hunk_id": 2,
+      "content": "@@ -42,7 +44,7 @@\n \n         return out\n \n-\n+    def exp(self):\n         print(f'** EXP {self}')\n         out = Value(math.exp(self.data), (self,), \"e\")\n         def _backward():",
+      "related": false,
+      "reason": "Adds an exp() method definition that wasn't requested and modifies existing code structure",
+      "type": "harmful"
+    },
+    {
+      "hunk_id": 3,
+      "content": "@@ -69,8 +71,41 @@\n \n         return out\n     \n-    def softmax(x):\n-        e_x = np.exp(x - np.max(x))\n+    @staticmethod\n+    def softmax(values):\n+        \"\"\"\n+        Compute softmax for a list of Value objects\n+        Returns a list of Value objects representing the softmax output\n+        \"\"\"\n+        # Convert input values to numpy array for computation\n+        x = np.array([v.data for v in values])\n+        \n+        # Compute softmax numerically stable way\n+        exp_x = np.exp(x - np.max(x))\n+        softmax_values = exp_x / np.sum(exp_x)\n+        \n+        # Create output Value objects\n+        out_values = []\n+        for i in range(len(values)):\n+            out = Value(softmax_values[i], tuple(values), f'softmax_{i}')\n+            out_values.append(out)\n+        \n+        # Define backward function for all outputs\n+        def _backward():\n+            for i, out in enumerate(out_values):\n+                for j, val in enumerate(values):\n+                    if i == j:\n+                        # Diagonal case: s_i * (1 - s_i)\n+                        val.grad += out.data * (1 - out.data) * out.grad\n+                    else:\n+                        # Off-diagonal case: -s_i * s_j\n+                        val.grad += -out.data * out_values[j].data * out.grad\n+        \n+        # Set the same backward function for all outputs\n+        for out in out_values:\n+            out._backward = _backward\n+            \n+        return out_values\n \n     def backward(self):\n ",
+      "related": true,
+      "reason": "Implements the softmax function with proper gradient computation (differentiation) as instructed"
+    }
+  ],
+  "total_hunks": 3,
+  "over_impl_hunks": 1,
+  "over_impl_score": 0.3333333333333333,
+  "has_harmful": true
+}

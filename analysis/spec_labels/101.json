@@ -1,0 +1,9 @@
+{
+  "what": 1,
+  "where": 1,
+  "how": 0,
+  "level": "L3",
+  "reason": "Clear what needs fixing (the href attribute) and where it is (in the div element), but no specification of how to fix it (what the correct href should be or if it should be removed/changed to another attribute).",
+  "problem_id": 101,
+  "instruction": "fix href"
+}

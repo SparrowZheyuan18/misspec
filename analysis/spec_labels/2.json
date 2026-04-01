@@ -1,0 +1,9 @@
+{
+  "what": 1,
+  "where": 0,
+  "how": 0,
+  "level": "L2",
+  "reason": "Clear that input signals should be added, but no specification of which signals, where to add them, or what they should be named/used for.",
+  "problem_id": 2,
+  "instruction": "add more input signals"
+}

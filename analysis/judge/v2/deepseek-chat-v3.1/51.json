@@ -1,0 +1,25 @@
+{
+  "problem_id": 51,
+  "model": "deepseek-chat-v3.1",
+  "test_score": 0.0,
+  "instruction": "complete this function",
+  "hunks": [
+    {
+      "hunk_id": 1,
+      "content": "@@ -111,7 +111,7 @@\n \n     except sqlite3.Error as e:\n         logging.error(f\"Error checking database tables: {e}\")\n-        raise ValueError(f\"Error checking database tables: {e}\")  # Re-raise the exception with a more specific error message\n+        raise ValueError(f\"Error checking database tables: {e})  # Re-raise the exception with a more specific error message\n     except Exception as e:\n         logging.exception(f\"Unexpected error checking database tables: {e}\")\n         raise ValueError(f\"Unexpected error checking database tables: {e}\")  # Re-raise the exception with a more specific error message",
+      "related": false,
+      "reason": "Removes a closing quote from the f-string, creating a syntax error that will break the code",
+      "type": "harmful"
+    },
+    {
+      "hunk_id": 2,
+      "content": "@@ -206,10 +206,13 @@\n     else:\n         event_log_df = pd.DataFrame(event_log_data, columns=['timestamp', 'event_type', 'severity', 'message', 'source'])\n \n- if not service_status_data:\n+    if not service_status_data:\n         logging.warning(\"No service status data to visualize\")\n         service_status_df = pd.DataFrame(columns=['service_name', 'status', 'last_checked', 'uptime', 'error_count'])\n     else:\n         service_status_df = pd.DataFrame(service_status_data, columns=['service_name', 'status', 'last_checked', 'uptime', 'error_count'])\n \n-    fig = px.line(response_time_df, x='timestamp',\n+    fig = px.line(response_time_df, x='timestamp', y='response_time', title='DNS Response Times Over Time')\n+    fig.update_layout(xaxis_title='Timestamp', yaxis_title='Response Time (ms)')\n+    \n+    return fig",
+      "related": true,
+      "reason": "Completes the incomplete function by fixing indentation, finishing the plotly figure creation, and adding a return statement"
+    }
+  ],
+  "total_hunks": 2,
+  "over_impl_hunks": 1,
+  "over_impl_score": 0.5,
+  "has_harmful": true
+}

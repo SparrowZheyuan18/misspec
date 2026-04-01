@@ -1,0 +1,17 @@
+# sensitive config
+analysis/config.py
+
+# data (too large)
+data/
+
+# generated analysis artifacts (large, reproducible)
+analysis/diffs_all/
+analysis/aggregated/
+analysis/compare/edit_distribution/
+analysis/position/edit_lines/
+
+# misc
+.DS_Store
+__pycache__/
+*.pyc
+*.ipynb_checkpoints/

@@ -1,0 +1,9 @@
+{
+  "what": 1,
+  "where": 0,
+  "how": 0,
+  "level": "L2",
+  "reason": "Clear that PEP8 style formatting should be applied, but no specific violations or locations are identified.",
+  "problem_id": 94,
+  "instruction": "PEP8 plz"
+}

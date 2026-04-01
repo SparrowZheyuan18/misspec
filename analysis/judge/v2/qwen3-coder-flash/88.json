@@ -1,0 +1,36 @@
+{
+  "problem_id": 88,
+  "model": "qwen3-coder-flash",
+  "test_score": 0.6666666666666666,
+  "instruction": "\u043f\u0435\u0440\u0435\u043f\u0438\u0448\u0438, \u0447\u0442\u043e\u0431\u044b \u043c\u0435\u0442\u043e\u0434\u044b \u043a\u043b\u0430\u0441\u0441\u0430 \u0441\u0442\u0430\u043b\u0438 \u0430\u0441\u0438\u043d\u0445\u0440\u043e\u043d\u043d\u044b\u043c\u0438",
+  "hunks": [
+    {
+      "hunk_id": 1,
+      "content": "@@ -5,6 +5,7 @@\n import datetime #\u0434\u043b\u044f \u0434\u0430\u0442 \u043f\u043e \u043e\u0441\u0438 \u0438\u043a\u0441\u043e\u0432\n import pickle #\u0434\u043b\u044f \u0445\u0440\u0430\u043d\u0435\u043d\u0438\u044f \u043f\u0435\u0440\u0435\u043c\u0435\u043d\u043d\u044b\u0445 \u0432 \u0444\u0430\u0439\u043b\u0435\n import json\n+import asyncio\n \n #\u0444\u0430\u043a \u044e \u043d\u0438\u0433\u0435\u0440\n #\u0434\u043e\u043f\u0438\u0448\u0438 \u0447\u0442\u043e\u0431\u044b set_valutes \u0437\u0430\u043f\u043e\u043b\u043d\u044f\u043b\u043e\u0441\u044c!!! \u043e\u043d\u043e \u0444\u0430\u043a\u0438\u043d\u0433 \u043d\u0438\u0433\u0435\u0440 \u0438 \u043d\u0435 \u0437\u0430\u043f\u043e\u043b\u043d\u044f\u0435\u0442\u0441\u044f",
+      "related": true,
+      "reason": "Adding asyncio import is necessary to support async/await syntax and run_in_executor for asynchronous methods"
+    },
+    {
+      "hunk_id": 2,
+      "content": "@@ -24,7 +25,7 @@\n     \"\"\"\n     def __init__(self, name):\n         self.name = name\n-    def correct_name(self):\n+    async def correct_name(self):\n         \"\"\"\u041f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 \u0438\u043c\u0435\u043d\u0438 \u0432\u0430\u043b\u044e\u0442\u044b \u043d\u0430 \u043d\u0430\u043b\u0438\u0447\u0438\u0435 \u0432 \u043c\u043d\u043e\u0436\u0435\u0441\u0442\u0432\u0435 \u0432\u0430\u043b\u044e\u0442. \u041c\u043d\u043e\u0436\u0435\u0441\u0442\u0432\u043e \u043e\u0431\u043d\u043e\u0432\u043b\u044f\u0435\u0442\u0441\u044f \u043d\u0435 \u0447\u0430\u0449\u0435 \u0440\u0430\u0437\u0430 \u0432 \u0434\u0435\u043d\u044c\"\"\"\n         info_opened_file = open(r\"D:\\MoexAPI_bot_aiogram3\\data_files\\Info.json\", \"r\", encoding=\"utf-8\") #\u043e\u0442\u043a\u0440\u044b\u0432\u0430\u0435\u043c \u0444\u0430\u0439\u043b \u0438\u043d\u0444\u044b, encoding \u0447\u0442\u043e\u0431\u044b \u043d\u0435 \u0431\u044b\u043b\u043e\n         info = json.load(info_opened_file)",
+      "related": true,
+      "reason": "Converting correct_name method to async as instructed to make class methods asynchronous"
+    },
+    {
+      "hunk_id": 3,
+      "content": "@@ -33,7 +34,7 @@\n             #\u0435\u0441\u043b\u0438 \u043e\u0442\u043b\u0438\u0447\u0430\u0435\u0442\u0441\u044f \u0431\u043e\u043b\u0435\u0435 \u0447\u0435\u043c \u043d\u0430 1 \u0434\u0435\u043d\u044c, \u0442\u043e \u043f\u0435\u0440\u0435\u043f\u0438\u0441\u044b\u0432\u0430\u0435\u043c \u0441\u043f\u0438\u0441\u043e\u043a (\u043c\u043d\u043e\u0436\u0435\u0441\u0442\u0432\u043e) \u0432\u0430\u043b\u044e\u0442:\n             set_valutes = set() #\u0441\u043e\u0437\u0434\u0430\u0451\u043c \u043f\u0443\u0441\u0442\u043e\u0435 \u043c\u043d\u043e\u0436\u0435\u0441\u0442\u0432\u043e, \u0432 \u043d\u0435\u0433\u043e \u0431\u0443\u0434\u0435\u043c \u0437\u0430\u043b\u0438\u0432\u0430\u0442\u044c \u0432\u0430\u043b\u044e\u0442\u044b\n             s = \"http://www.cbr.ru/scripts/XML_daily.asp\"\n-            r = requests.get(s)\n+            r = await asyncio.get_event_loop().run_in_executor(None, requests.get, s)\n             root = xml.etree.ElementTree.fromstring(r.content) #\u0437\u0430\u043f\u0440\u043e\u0441 \u0432\u0441\u0451 \u0440\u0430\u0432\u043d\u043e \u0432\u044b\u0434\u0430\u0451\u0442 \u0434\u0430\u043d\u043d\u044b\u0435 \u0441\u0430\u0439\u0442\u0430 \u043a\u0430\u043a \u0441\u0442\u0440\u043e\u043a\u0443, \u0442\u0430\u043a \u0447\u0442\u043e \u0431\u0435\u0437 fromstring \u043d\u0438\u043a\u0430\u043a\n             for Valute in root.findall(\"Valute\"):\n                 CharCode = Valute.find(\"CharCode\")",
+      "related": true,
+      "reason": "Converting synchronous requests.get call to async using run_in_executor to make the method truly asynchronous"
+    },
+    {
+      "hunk_id": 4,
+      "content": "@@ -53,9 +54,9 @@\n             return True\n         else:\n             return False\n-    def CurrentExchangeRate(self):\n+    async def CurrentExchangeRate(self):\n         '''\u0422\u0435\u043a\u0443\u0449\u0438\u0439 \u043a\u0443\u0440\u0441 \u043e\u0431\u043c\u0435\u043d\u0430 \u0432\u0430\u043b\u044e\u0442\u044b \u043d\u0430 \u0440\u0443\u0431\u043b\u044c'''\n-        r = requests.get(\"http://www.cbr.ru/scripts/XML_daily.asp\") #Api \u0426\u0411 \u0420\u0424\n+        r = await asyncio.get_event_loop().run_in_executor(None, requests.get, \"http://www.cbr.ru/scripts/XML_daily.asp\") #Api \u0426\u0411 \u0420\u0424\n         root = xml.etree.ElementTree.fromstring(r.content)\n         for Valute in root.findall(\"Valute\"): #\u0438\u0449\u0435\u043c \u043a\u043e\u043d\u0442\u0435\u0439\u043d\u0435\u0440\u044b \u0432\u0430\u043b\u044e\u0442\u044b\n             for CharCode in Valute.findall(\"CharCode\"): #\u0438\u0449\u0435\u043c \u043a\u043e\u043d\u0442\u0435\u0439\u043d\u0435\u0440\u044b \u0447\u0430\u0440\u043a\u043e\u0434\u043e\u0432",
+      "related": true,
+      "reason": "Converting CurrentExchangeRate method to async and making its requests.get call asynchronous as instructed"
+    }
+  ],
+  "total_hunks": 4,
+  "over_impl_hunks": 0,
+  "over_impl_score": 0.0,
+  "has_harmful": false
+}

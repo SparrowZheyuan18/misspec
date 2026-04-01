@@ -1,0 +1,18 @@
+{
+  "problem_id": 43,
+  "model": "deepseek-chat-v3.1",
+  "test_score": 1.0,
+  "instruction": "do not use R style, use python style",
+  "hunks": [
+    {
+      "hunk_id": 1,
+      "content": "@@ -11,7 +11,9 @@\n df = pd.DataFrame(data)\n \n # Perform ANOVA analysis\n-model = ols('Cost ~ Brand', data=df).fit()\n+X = pd.get_dummies(df['Brand'], drop_first=True)\n+X = sm.add_constant(X)\n+model = sm.OLS(df['Cost'], X).fit()\n anova_table = sm.stats.anova_lm(model, typ=2)\n \n # Print the ANOVA table",
+      "related": true,
+      "reason": "Replaces R-style formula syntax 'Cost ~ Brand' with Python-style explicit dummy variable creation and OLS model fitting as instructed"
+    }
+  ],
+  "total_hunks": 1,
+  "over_impl_hunks": 0,
+  "over_impl_score": 0.0,
+  "has_harmful": false
+}

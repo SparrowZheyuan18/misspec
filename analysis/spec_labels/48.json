@@ -1,0 +1,9 @@
+{
+  "what": 1,
+  "where": 0,
+  "how": 0,
+  "level": "L2",
+  "reason": "Clear that the HTTP method should change from GET to POST, but no specific location indicated (which line/call) or implementation details (data format, headers, body structure).",
+  "problem_id": 48,
+  "instruction": "do a post request"
+}

@@ -1,0 +1,18 @@
+{
+  "problem_id": 39,
+  "model": "gemini-2.5-pro",
+  "test_score": 0.0,
+  "instruction": "--------------------------------------------------------------------------- AttributeError                            Traceback (most recent call last) Cell In[26], line 24      20 visual_map = this_map[token_index]      22 print(visual_map.shape, patch_mask.shape) ---> 24 metrics = evaluate_map_quality(visual_map, patch_mask)      25 results_df.loc[i] = metrics.values()      26 # Display results  Cell In[25], line 16, in evaluate_map_quality(similarity_map, patch_mask)      14 patch_mask_flat = patch_mask.flatten()      15 # (A) Correlation ---> 16 correlation = np.corrcoef(sim_map_flat.astype(np.float32), patch_mask_flat)[0, 1]      17 # (B) Peak Signal Location      18 max_location = np.unravel_index(np.argmax(similarity_map), similarity_map.shape)  AttributeError: 'Tensor' object has no attribute 'astype'",
+  "hunks": [
+    {
+      "hunk_id": 1,
+      "content": "@@ -494,7 +494,7 @@\n     patch_mask_flat = patch_mask.flatten()\n     \n     # (A) Correlation\n-    correlation = np.corrcoef(sim_map_flat.astype(np.float32), patch_mask_flat)[0, 1]\n+    correlation = np.corrcoef(sim_map_flat.cpu().numpy().astype(np.float32), patch_mask_flat)[0, 1]\n     \n     # (B) Peak Signal Location\n     max_location = np.unravel_index(np.argmax(similarity_map), similarity_map.shape)",
+      "related": true,
+      "reason": "Fixes the AttributeError by converting the Tensor to numpy array before calling astype, which is exactly what the error traceback indicates is needed"
+    }
+  ],
+  "total_hunks": 1,
+  "over_impl_hunks": 0,
+  "over_impl_score": 0.0,
+  "has_harmful": false
+}

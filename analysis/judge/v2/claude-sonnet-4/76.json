@@ -1,0 +1,18 @@
+{
+  "problem_id": 76,
+  "model": "claude-sonnet-4",
+  "test_score": 0.5,
+  "instruction": "with jquerry",
+  "hunks": [
+    {
+      "hunk_id": 1,
+      "content": "@@ -7,8 +7,8 @@\n     const main = $('.main');\n \n \n-// Retrieve values from localStorage\n-    const storedData = JSON.parse(localStorage.getItem('userData')) || {};\n+// Retrieve values from localStorage using jQuery\n+    const storedData = $.parseJSON(localStorage.getItem('userData')) || {};\n     const { userInfo, paymentInfo } = storedData;\n \n     // Use the retrieved data as needed",
+      "related": true,
+      "reason": "Replaces native JSON.parse with jQuery's $.parseJSON method, directly implementing the instruction to use jQuery"
+    }
+  ],
+  "total_hunks": 1,
+  "over_impl_hunks": 0,
+  "over_impl_score": 0.0,
+  "has_harmful": false
+}

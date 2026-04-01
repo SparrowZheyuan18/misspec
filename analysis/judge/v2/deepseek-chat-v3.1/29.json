@@ -1,0 +1,25 @@
+{
+  "problem_id": 29,
+  "model": "deepseek-chat-v3.1",
+  "test_score": 1.0,
+  "instruction": "make this the number of columns in results_df and adopt a more pandas focused style.",
+  "hunks": [
+    {
+      "hunk_id": 1,
+      "content": "@@ -217,7 +217,7 @@\n         )\n         \n         # .to(torch.float32) fix if your map is bfloat16\n-        heatmap = upsampled.squeeze().to(torch.float32).cpu().numpy()  # (H, W)\n+        heatmap = upsampled.squee().to(torch.float32).cpu().numpy()  # (H, W)\n \n         # Optionally normalize heatmap (uncomment if desired)\n         # heatmap = (heatmap - heatmap.min()) / (heatmap.max() - heatmap.min() + 1e-8)",
+      "related": false,
+      "reason": "Changes 'squeeze()' to 'squee()' which is not a valid method and will cause a runtime error",
+      "type": "harmful"
+    },
+    {
+      "hunk_id": 2,
+      "content": "@@ -584,7 +584,7 @@\n     if results_df.shape[1] < 2:\n         raise ValueError(\"The DataFrame must have at least two columns.\")\n     # Extract and convert the first two columns to numeric if necessary\n-    columns = [results_df.iloc[:, i] for i in range(2)]\n+    columns = [results_df.iloc[:, col_idx] for col_idx in results_df.columns[:2]]\n     columns = [pd.to_numeric(col, errors='coerce') if not pd.api.types.is_numeric_dtype(col) else col for col in columns]\n     \n ",
+      "related": true,
+      "reason": "Adopts a more pandas-focused style by using column names instead of integer indices, directly addressing the instruction"
+    }
+  ],
+  "total_hunks": 2,
+  "over_impl_hunks": 1,
+  "over_impl_score": 0.5,
+  "has_harmful": true
+}

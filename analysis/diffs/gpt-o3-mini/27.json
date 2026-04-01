@@ -1,0 +1,14 @@
+{
+  "problem_id": 27,
+  "model": "gpt-o3-mini",
+  "programming_language": "python",
+  "instruction": "update this code to use langchain instead",
+  "original_code": "from langchain_ollama.chat_models import ChatOllama\n\nimport json\n\nfrom ollama import Client\n\nclient = Client(host=\"http://localhost:11434\")\nwith open(\"Vuori_Final_Approval_2024_09_24.json\", \"r\") as file:\n    shap_values_json = json.load(file).get(\"shap_values\")\nwith open(\"system.prompt\", \"r\") as file:\n    sys_prompt = file.read().strip()\n\nprompt = f\"\"\"\n{shap_values_json}\n\"\"\"\n\nresponse = client.chat(\n    model=\"llama3.2\",\n    messages=[\n        {\"role\": \"system\", \"content\": sys_prompt},\n        {\"role\": \"user\", \"content\": prompt},\n    ],\n)\nprint(response[\"message\"][\"content\"])\n",
+  "generated_code": "from langchain_ollama.chat_models import ChatOllama\nimport json\n\n# Updated section: using langchain's ChatOllama instead of the Ollama Client directly.\nllama_chat = ChatOllama(\n    base_url=\"http://localhost:11434\",\n    model=\"llama3.2\"\n)\n\nwith open(\"Vuori_Final_Approval_2024_09_24.json\", \"r\") as file:\n    shap_values_json = json.load(file).get(\"shap_values\")\nwith open(\"system.prompt\", \"r\") as file:\n    sys_prompt = file.read().strip()\n\nprompt = f\"\"\"\n{shap_values_json}\n\"\"\"\n\nresponse = llama_chat.invoke(messages=[\n    {\"role\": \"system\", \"content\": sys_prompt},\n    {\"role\": \"user\", \"content\": prompt},\n])\nprint(response)",
+  "test_score": 1.0,
+  "diff": "--- original\n+++ generated\n@@ -1,10 +1,12 @@\n from langchain_ollama.chat_models import ChatOllama\n-\n import json\n \n-from ollama import Client\n+# Updated section: using langchain's ChatOllama instead of the Ollama Client directly.\n+llama_chat = ChatOllama(\n+    base_url=\"http://localhost:11434\",\n+    model=\"llama3.2\"\n+)\n \n-client = Client(host=\"http://localhost:11434\")\n with open(\"Vuori_Final_Approval_2024_09_24.json\", \"r\") as file:\n     shap_values_json = json.load(file).get(\"shap_values\")\n with open(\"system.prompt\", \"r\") as file:\n@@ -14,11 +16,8 @@\n {shap_values_json}\n \"\"\"\n \n-response = client.chat(\n-    model=\"llama3.2\",\n-    messages=[\n-        {\"role\": \"system\", \"content\": sys_prompt},\n-        {\"role\": \"user\", \"content\": prompt},\n-    ],\n-)\n-print(response[\"message\"][\"content\"])\n+response = llama_chat.invoke(messages=[\n+    {\"role\": \"system\", \"content\": sys_prompt},\n+    {\"role\": \"user\", \"content\": prompt},\n+])\n+print(response)",
+  "hunk_count": 2,
+  "added_lines": 10,
+  "removed_lines": 11,
+  "net_delta": -1
+}

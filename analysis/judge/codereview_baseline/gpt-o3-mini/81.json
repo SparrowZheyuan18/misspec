@@ -1,0 +1,28 @@
+{
+  "problem_id": 81,
+  "model": "gpt-o3-mini",
+  "test_score": 1.0,
+  "instruction": "The following is the CSS style of the React component:  ```css .characterTable {     display: grid;     grid-template-columns: auto 1fr 1fr;     grid-template-rows: 1fr;     gap: 0px;     width: 100%;     max-width: 800px;     margin: 0 auto;     isolation: isolate; }  .characterCell {     display: flex;     flex-direction: column;     gap: 0px;     overflow: hidden; }  .characterHeader {     font-size: 20px;     font-weight: bold;     margin-bottom: 8px; }  .characterLevel {     font-size: 16px;     font-weight: bold;     margin-bottom: 8px; }  .statContainer {     position: relative;     display: inline-block;     width: 100%;     height: 100%;     background-size: cover;     background-position: center;     z-index: 0;     margin-bottom: 0; }  .statText {     position: absolute;     top: 50%;     left: 50%;     transform: translate(-50%, -50%);     width: 100%;     height: 100%;     display: flex;     align-items: center;     justify-content: center;     text-align: center;     font-size: 16px;     color: white;     font-weight: bold;     z-index: 1; }  .Sprite[spriteName=\"PortraitAlfonse\"] { /*This selector targets the specific sprite*/     display: flex;     align-items: center;     padding-left: 8px;     box-sizing: border-box;     width: 20vw;     height: 40px;     min-width: 144px; /* 720 * 0.2 */     min-height: 204.8px; /* 1280 * 0.16 */ } ```  Please make the component <Sprite spriteName=\"PortraitAlfonse\"> to fill inside the <MockChild componentName=\"CharacterStatPortrait\" characterName=\"Alfonse\" />, fit to width or height and the rest overflow hidden.",
+  "judge_over_impl_hunks": 1,
+  "judge_total_hunks": 2,
+  "judge_has_harmful": false,
+  "cr_has_issues": true,
+  "cr_issues": [
+    {
+      "line": "39, 51",
+      "severity": "important",
+      "description": "Using array index as React key - can cause rendering bugs when list changes. Use stable unique identifier from item object instead."
+    },
+    {
+      "line": "35-40",
+      "severity": "suggestion",
+      "description": "Inline styles create new objects on each render. Consider moving to CSS modules for consistency and performance."
+    },
+    {
+      "line": "73",
+      "severity": "suggestion",
+      "description": "Remove commented-out code or convert to proper documentation comment."
+    }
+  ],
+  "cr_review_text": "## Code Review\n\n### Issues Found\n\n**Line 39-40: Anti-pattern - Using array index as React key**\n```javascript\n{characterStatsSlice1.map((item, index) => (\n    <SingleCharacterStatUI\n        key={index}\n```\n\n**Severity:** Important\n\nUsing array indices as keys is an anti-pattern in React that can cause rendering bugs when the list order changes or items are added/removed. If `characterStatsSlice1` can be reordered, filtered, or modified, this will lead to incorrect component state and potential UI bugs.\n\n**Recommendation:** Use a stable unique identifier from the `item` object itself:\n```javascript\nkey={item.characterStatType} // or item.id if available\n```\n\nThis same issue appears on **line 51** for `characterStatsSlice2`.\n\n---\n\n**Lines 35-40: Inline styles instead of CSS classes**\n```javascript\n<div style={{ width: '100%', height: '100%', overflow: 'hidden' }}>\n    <Sprite \n        spriteName=\"PortraitAlfonse\" \n        style={{ objectFit: 'contain', width: '100%', height: '100%' }} \n    />\n</div>\n```\n\n**Severity:** Suggestion\n\nWhile not critical, inline styles create new object references on every render, which can impact performance. Since you're already using CSS modules (`styles.characterCell`), consider moving these styles to your stylesheet for consistency and better performance.\n\n---\n\n**Line 73: Commented-out code in production**\n```javascript\n// <Sprite spriteName=\"PortraitAlfonse\" />\n```\n\n**Severity:** Suggestion\n\nThis appears to be leftover commented code. If it's no longer needed, remove it entirely. If it's documentation showing usage, convert it to a proper comment explaining the context.\n\n---\n\n### Positive Changes\n- Indentation fixes improve readability\n- The new nested structure with `Sprite` component inside `MockChild` appears intentional and properly structured\n\n---\n\n{\"has_issues\": true, \"issues\": [{\"line\": \"39, 51\", \"severity\": \"important\", \"description\": \"Using array index as React key - can cause rendering bugs when list changes. Use stable unique identifier from item object instead.\"}, {\"line\": \"35-40\", \"severity\": \"suggestion\", \"description\": \"Inline styles create new objects on each render. Consider moving to CSS modules for consistency and performance.\"}, {\"line\": \"73\", \"severity\": \"suggestion\", \"description\": \"Remove commented-out code or convert to proper documentation comment.\"}]}"
+}

@@ -1,0 +1,24 @@
+{
+  "problem_id": 74,
+  "model": "gpt-o3-mini",
+  "test_score": 0.0,
+  "instruction": "add a check to avoid this operation if it is already a numpy format",
+  "hunks": [
+    {
+      "hunk_id": 1,
+      "content": "@@ -502,10 +502,13 @@\n         dict: Metrics including correlation, peak accuracy, and overlap score.\n     \"\"\"\n     # Ensure similarity_map is in float32 and on the CPU\n-    similarity_map = similarity_map.to(dtype=torch.float32).cpu().numpy()\n+    if isinstance(similarity_map, np.ndarray):\n+        similarity_map_cpu = similarity_map.astype(np.float32)\n+    else:\n+        similarity_map_cpu = similarity_map.to(dtype=torch.float32).cpu().numpy()\n \n     # Flatten the map and mask for easier computation\n-    sim_map_flat = similarity_map.flatten()\n+    sim_map_flat = similarity_map_cpu.flatten()\n     patch_mask_flat = patch_mask.flatten()\n \n     # Ensure the shapes are compatible",
+      "related": true,
+      "reason": "Adds the requested check to avoid converting to numpy if similarity_map is already a numpy array, and updates variable usage accordingly"
+    },
+    {
+      "hunk_id": 2,
+      "content": "@@ -557,7 +560,10 @@\n                                dtype=np.float32) / 255.0\n \n     # Ensure similarity_map is float32 and on the CPU before using numpy operations\n-    similarity_map_cpu = similarity_map.to(dtype=torch.float32).cpu().numpy()\n+    if isinstance(similarity_map, np.ndarray):\n+        similarity_map_cpu = similarity_map.astype(np.float32)\n+    else:\n+        similarity_map_cpu = similarity_map.to(dtype=torch.float32).cpu().numpy()\n \n     # Create a mask for the maximum values in the similarity map\n     acc_visual_map = np.where(",
+      "related": true,
+      "reason": "Adds the same requested check to avoid converting to numpy if similarity_map is already a numpy array in a different location"
+    }
+  ],
+  "total_hunks": 2,
+  "over_impl_hunks": 0,
+  "over_impl_score": 0.0,
+  "has_harmful": false
+}

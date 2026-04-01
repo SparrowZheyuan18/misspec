@@ -1,0 +1,9 @@
+{
+  "what": 1,
+  "where": 0,
+  "how": 1,
+  "level": "L3",
+  "reason": "Specifies what to change (replace interpolation with linear upscaling) and how (use linear mode instead of bilinear), but doesn't specify which interpolation call to modify in the code.",
+  "problem_id": 14,
+  "instruction": "do not interpolate, just upscale linearly"
+}

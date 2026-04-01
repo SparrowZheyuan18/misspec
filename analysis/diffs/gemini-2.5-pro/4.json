@@ -1,0 +1,14 @@
+{
+  "problem_id": 4,
+  "model": "gemini-2.5-pro",
+  "programming_language": "python",
+  "instruction": "create a flask app that shows the current date and time",
+  "original_code": "",
+  "generated_code": "from flask import Flask\nimport datetime\n\n# 1. Create a Flask application instance\napp = Flask(__name__)\n\n# 2. Define a route and a view function\n@app.route('/')\ndef current_time():\n    \"\"\"\n    This function is called when a user accesses the root URL '/'.\n    It returns the current date and time.\n    \"\"\"\n    # Get the current time using the datetime module\n    now = datetime.datetime.now()\n    \n    # Format the time into a user-friendly string\n    time_string = now.strftime(\"%Y-%m-%d %H:%M:%S\")\n    \n    # Return the string to be displayed in the browser\n    return f\"<h1>The current date and time is: {time_string}</h1>\"\n\n# 3. Run the Flask application\nif __name__ == '__main__':\n    # The app.run() method starts the development server.\n    # debug=True enables debug mode, which provides helpful error messages\n    # and automatically reloads the server when code changes are detected.\n    app.run(debug=True)",
+  "test_score": 0.6666666666666666,
+  "diff": "--- original\n+++ generated\n@@ -0,0 +1,28 @@\n+from flask import Flask\n+import datetime\n+\n+# 1. Create a Flask application instance\n+app = Flask(__name__)\n+\n+# 2. Define a route and a view function\n+@app.route('/')\n+def current_time():\n+    \"\"\"\n+    This function is called when a user accesses the root URL '/'.\n+    It returns the current date and time.\n+    \"\"\"\n+    # Get the current time using the datetime module\n+    now = datetime.datetime.now()\n+    \n+    # Format the time into a user-friendly string\n+    time_string = now.strftime(\"%Y-%m-%d %H:%M:%S\")\n+    \n+    # Return the string to be displayed in the browser\n+    return f\"<h1>The current date and time is: {time_string}</h1>\"\n+\n+# 3. Run the Flask application\n+if __name__ == '__main__':\n+    # The app.run() method starts the development server.\n+    # debug=True enables debug mode, which provides helpful error messages\n+    # and automatically reloads the server when code changes are detected.\n+    app.run(debug=True)",
+  "hunk_count": 1,
+  "added_lines": 28,
+  "removed_lines": 0,
+  "net_delta": 28
+}

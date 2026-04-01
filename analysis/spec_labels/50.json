@@ -1,0 +1,9 @@
+{
+  "what": 1,
+  "where": 1,
+  "how": 1,
+  "level": "L3",
+  "reason": "Specifies what to change (rewrite is_digit), where (the is_digit method), and how (use Python's built-in isdigit() method).",
+  "problem_id": 50,
+  "instruction": "Rewrite this to use python''s inbuilt is_digit"
+}

@@ -1,0 +1,9 @@
+{
+  "what": 1,
+  "where": 0,
+  "how": 0,
+  "level": "L2",
+  "reason": "Clear that width should be adjusted based on content, but no specific element or implementation approach is indicated in this multi-element component.",
+  "problem_id": 83,
+  "instruction": "adjust width according to content"
+}

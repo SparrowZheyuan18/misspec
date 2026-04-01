@@ -1,0 +1,18 @@
+{
+  "problem_id": 29,
+  "model": "gpt-o3-mini",
+  "test_score": 1.0,
+  "instruction": "make this the number of columns in results_df and adopt a more pandas focused style.",
+  "judge_over_impl_hunks": 1,
+  "judge_total_hunks": 1,
+  "judge_has_harmful": true,
+  "cr_has_issues": true,
+  "cr_issues": [
+    {
+      "line": "587",
+      "severity": "critical",
+      "description": "Code now processes ALL columns instead of first 2 columns only, breaking function logic. Will cause errors when DataFrame has >2 columns since only 2 subplots exist but N matrices will be created."
+    }
+  ],
+  "cr_review_text": "## Code Review\n\n### Critical Issue Found\n\n**Line 587 (new code):**\n```python\ncolumns = [pd.to_numeric(results_df[col], errors='coerce') for col in results_df.columns]\n```\n\n**Severity: CRITICAL**\n\n**Problem:** This change fundamentally breaks the function's logic. The original code correctly extracted only the **first two columns** for processing, but the new code processes **ALL columns** in the DataFrame. This will cause failures when:\n\n1. The DataFrame has more than 2 columns (which is explicitly allowed by the validation on line 584-585)\n2. Line 588 attempts to create matrices from ALL columns instead of just 2, leading to incorrect behavior or crashes\n\n**Original behavior:**\n- Extracts first 2 columns \u2192 converts to numeric \u2192 reshapes each into 3x3 matrices \u2192 creates 2 subplots\n\n**New behavior:**\n- Extracts ALL columns \u2192 converts to numeric \u2192 attempts to reshape ALL into 3x3 matrices \u2192 but only 2 subplots exist\n\n**Impact:** \n- If `results_df` has 3+ columns, you'll have 3+ matrices but only 2 subplot axes, causing an IndexError or incorrect visualization\n- The function contract (working with first 2 columns) is violated\n\n**Fix Required:**\nRevert to extracting only the first 2 columns:\n```python\ncolumns = [pd.to_numeric(results_df.iloc[:, i], errors='coerce') for i in range(2)]\n```\n\nOr if you want the pandas-focused style:\n```python\ncolumns = [pd.to_numeric(results_df[results_df.columns[i]], errors='coerce') for i in range(2)]\n```\n\n### Minor Observation\n\nThe comment change mentions \"more pandas-focused style\" but the original code was already using pandas methods appropriately. The style change doesn't provide meaningful benefit and introduces the bug above.\n\n---\n\n**Recommendation:** **REJECT** this change. The modification breaks core functionality by processing all columns instead of the required first two columns.\n\n{\"has_issues\": true, \"issues\": [{\"line\": \"587\", \"severity\": \"critical\", \"description\": \"Code now processes ALL columns instead of first 2 columns only, breaking function logic. Will cause errors when DataFrame has >2 columns since only 2 subplots exist but N matrices will be created.\"}]}"
+}

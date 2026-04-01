@@ -1,0 +1,9 @@
+{
+  "what": 0,
+  "where": 0,
+  "how": 0,
+  "level": "L1",
+  "reason": "Raw error message with no indication of what change to make, where the problematic comparison occurs, or how to fix it.",
+  "problem_id": 56,
+  "instruction": "ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+}

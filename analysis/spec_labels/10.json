@@ -1,0 +1,9 @@
+{
+  "what": 1,
+  "where": 0,
+  "how": 0,
+  "level": "L2",
+  "reason": "Clear that frequencies should be converted to percentages, but doesn't specify where (return value vs print output) or how (divide by total, multiply by 100, formatting).",
+  "problem_id": 10,
+  "instruction": "give the result as percentage"
+}

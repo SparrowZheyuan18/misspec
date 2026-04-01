@@ -1,0 +1,9 @@
+{
+  "what": 1,
+  "where": 0,
+  "how": 1,
+  "level": "L3",
+  "reason": "Specifies what to do (output to file) and how (append mode for multiple calls), but doesn't indicate which output or where in the code to add this.",
+  "problem_id": 69,
+  "instruction": "Output this to a file. Append it as I will call this function multiple times."
+}

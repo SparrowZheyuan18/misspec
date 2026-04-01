@@ -1,0 +1,23 @@
+{
+  "problem_id": 29,
+  "model": "deepseek-chat-v3.1",
+  "test_score": 1.0,
+  "instruction": "make this the number of columns in results_df and adopt a more pandas focused style.",
+  "judge_over_impl_hunks": 1,
+  "judge_total_hunks": 2,
+  "judge_has_harmful": true,
+  "cr_has_issues": true,
+  "cr_issues": [
+    {
+      "line": "220",
+      "severity": "critical",
+      "description": "Typo: 'squee()' is not a valid method - should be 'squeeze()'. Will cause AttributeError at runtime."
+    },
+    {
+      "line": "587",
+      "severity": "critical",
+      "description": "Incorrect indexing: passing column names to iloc which expects integer positions. Will cause TypeError/ValueError at runtime."
+    }
+  ],
+  "cr_review_text": "# Code Review\n\n## Critical Issues\n\n### Line 220: Typo in method name - `squee()` instead of `squeeze()`\n\n**Severity: CRITICAL**\n\n**Issue:** The method name has been changed from `squeeze()` to `squee()`, which is not a valid PyTorch tensor method. This will cause an `AttributeError` at runtime.\n\n**Impact:** This code will crash when executed with:\n```\nAttributeError: 'Tensor' object has no attribute 'squee'\n```\n\n**Fix:** Revert to the correct method name:\n```python\nheatmap = upsampled.squeeze().to(torch.float32).cpu().numpy()  # (H, W)\n```\n\n---\n\n## Important Issues\n\n### Line 587: Incorrect column indexing logic\n\n**Severity: IMPORTANT**\n\n**Issue:** The change from `range(2)` to `results_df.columns[:2]` fundamentally changes the behavior. The original code correctly uses integer indices (0, 1) to access the first two columns via `iloc`. The new code passes column *names* (from `results_df.columns[:2]`) to `iloc[:, col_idx]`, which expects integer positions.\n\n**Impact:** This will cause an error like:\n```\nTypeError: cannot do slice indexing on Index with these indexers [column_name] of type str\n```\nor\n```\nValueError: Location based indexing can only have [integer, integer slice, listlike of integers, boolean array] types\n```\n\n**Fix:** Keep the original implementation:\n```python\ncolumns = [results_df.iloc[:, i] for i in range(2)]\n```\n\nOr if you want to use column names, change to `.loc`:\n```python\ncolumns = [results_df.loc[:, col_name] for col_name in results_df.columns[:2]]\n```\n\n---\n\n## Summary\n\nBoth changes introduce bugs that will cause runtime failures. The first is a simple typo that breaks the code immediately. The second is a logic error that misuses pandas indexing APIs. Both should be reverted to their original implementations.\n\n{\"has_issues\": true, \"issues\": [{\"line\": \"220\", \"severity\": \"critical\", \"description\": \"Typo: 'squee()' is not a valid method - should be 'squeeze()'. Will cause AttributeError at runtime.\"}, {\"line\": \"587\", \"severity\": \"critical\", \"description\": \"Incorrect indexing: passing column names to iloc which expects integer positions. Will cause TypeError/ValueError at runtime.\"}]}"
+}

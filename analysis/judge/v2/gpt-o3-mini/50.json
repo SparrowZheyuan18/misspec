@@ -1,0 +1,19 @@
+{
+  "problem_id": 50,
+  "model": "gpt-o3-mini",
+  "test_score": 0.16666666666666666,
+  "instruction": "Rewrite this to use python''s inbuilt is_digit",
+  "hunks": [
+    {
+      "hunk_id": 1,
+      "content": "@@ -18,13 +18,11 @@\n         digit_found = False\n \n         while current_pos < max_pos:\n-            if not IntegerToken.is_digit(input, current_pos):\n-            # if IntegerToken.is_digit(input, current_pos):\n+            if not input[current_pos].isdigit():\n                 break\n             digit_found = True\n             current_pos += 1\n     \n-\n         assert digit_found, \"Not an integer\"\n         return current_pos\n ",
+      "related": false,
+      "reason": "The instruction was to rewrite is_digit to use Python's built-in isdigit(), but this hunk modifies is_int() instead by directly calling isdigit() and bypassing the is_digit() method entirely, which changes the code structure beyond what was requested.",
+      "type": "harmful"
+    }
+  ],
+  "total_hunks": 1,
+  "over_impl_hunks": 1,
+  "over_impl_score": 1.0,
+  "has_harmful": true
+}

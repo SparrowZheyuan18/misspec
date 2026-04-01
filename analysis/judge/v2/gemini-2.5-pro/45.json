@@ -1,0 +1,18 @@
+{
+  "problem_id": 45,
+  "model": "gemini-2.5-pro",
+  "test_score": 0.0,
+  "instruction": "remove",
+  "hunks": [
+    {
+      "hunk_id": 1,
+      "content": "@@ -103,18 +103,6 @@\n \n     def __str__(self):\n         return str(self.adjacency_list)\n-        def remove_vertex(self, vertex):\n-            if vertex in self.adjacency_list:\n-                for neighbor in self.adjacency_list[vertex]:\n-                    self.adjacency_list[neighbor].remove(vertex)\n-                del self.adjacency_list[vertex]\n-\n-        def remove_edge(self, vertex1, vertex2):\n-            if vertex1 in self.adjacency_list and vertex2 in self.adjacency_list:\n-                if vertex2 in self.adjacency_list[vertex1]:\n-                    self.adjacency_list[vertex1].remove(vertex2)\n-                if vertex1 in self.adjacency_list[vertex2]:\n-                    self.adjacency_list[vertex2].remove(vertex1)\n     def dfs(self, start_vertex, visited=None):\n         \"\"\"\n         Perform a depth-first search (DFS) starting from the given vertex.",
+      "related": true,
+      "reason": "This hunk removes the `remove_vertex` and `remove_edge` methods, which directly implements the 'remove' instruction."
+    }
+  ],
+  "total_hunks": 1,
+  "over_impl_hunks": 0,
+  "over_impl_score": 0.0,
+  "has_harmful": false
+}

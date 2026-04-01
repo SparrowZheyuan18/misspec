@@ -1,0 +1,9 @@
+{
+  "what": 0,
+  "where": 0,
+  "how": 0,
+  "level": "L1",
+  "reason": "Generic instruction 'optimize it' provides no indication of what aspect to optimize, where the problem is, or how to improve it.",
+  "problem_id": 77,
+  "instruction": "optimize it"
+}

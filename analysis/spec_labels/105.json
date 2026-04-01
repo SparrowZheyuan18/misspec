@@ -1,0 +1,9 @@
+{
+  "what": 1,
+  "where": 0,
+  "how": 0,
+  "level": "L2",
+  "reason": "The instruction specifies what to add (try-except for error handling) but does not indicate where in the code or which specific errors to catch.",
+  "problem_id": 105,
+  "instruction": "aggiungi un try exception per gestire gli errori"
+}

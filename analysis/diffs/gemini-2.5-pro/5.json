@@ -1,0 +1,14 @@
+{
+  "problem_id": 5,
+  "model": "gemini-2.5-pro",
+  "programming_language": "python",
+  "instruction": "binary search on python. func name binary_search",
+  "original_code": "# Write binary search\n",
+  "generated_code": "# Write binary search\ndef binary_search(arr, target):\n    \"\"\"\n    Performs a binary search on a sorted list to find the index of a target element.\n\n    Args:\n        arr (list): A sorted list of comparable elements.\n        target: The element to search for in the list.\n\n    Returns:\n        int: The index of the target element if it is found in the list.\n             Returns -1 if the target element is not found.\n    \"\"\"\n    low = 0\n    high = len(arr) - 1\n\n    while low <= high:\n        mid = (low + high) // 2\n        guess = arr[mid]\n\n        if guess == target:\n            return mid\n        elif guess < target:\n            low = mid + 1\n        else: # guess > target\n            high = mid - 1\n\n    return -1 # Target not found\n",
+  "test_score": 1.0,
+  "diff": "--- original\n+++ generated\n@@ -1 +1,28 @@\n # Write binary search\n+def binary_search(arr, target):\n+    \"\"\"\n+    Performs a binary search on a sorted list to find the index of a target element.\n+\n+    Args:\n+        arr (list): A sorted list of comparable elements.\n+        target: The element to search for in the list.\n+\n+    Returns:\n+        int: The index of the target element if it is found in the list.\n+             Returns -1 if the target element is not found.\n+    \"\"\"\n+    low = 0\n+    high = len(arr) - 1\n+\n+    while low <= high:\n+        mid = (low + high) // 2\n+        guess = arr[mid]\n+\n+        if guess == target:\n+            return mid\n+        elif guess < target:\n+            low = mid + 1\n+        else: # guess > target\n+            high = mid - 1\n+\n+    return -1 # Target not found",
+  "hunk_count": 1,
+  "added_lines": 27,
+  "removed_lines": 0,
+  "net_delta": 27
+}

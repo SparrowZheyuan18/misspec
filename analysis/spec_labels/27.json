@@ -1,0 +1,9 @@
+{
+  "what": 1,
+  "where": 0,
+  "how": 0,
+  "level": "L2",
+  "reason": "Clear that the code should be converted to use langchain (what), but no specific guidance on which parts to change or how to structure the langchain implementation.",
+  "problem_id": 27,
+  "instruction": "update this code to use langchain instead"
+}

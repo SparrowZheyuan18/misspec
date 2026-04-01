@@ -1,0 +1,32 @@
+{
+  "problem_id": 60,
+  "model": "deepseek-chat-v3.1",
+  "test_score": 1.0,
+  "instruction": "make the font_size argument work",
+  "hunks": [
+    {
+      "hunk_id": 1,
+      "content": "@@ -190,7 +190,7 @@\n         )\n         \n         # .to(torch.float32) fix if your map is bfloat16\n-        heatmap = upsampled.squeeze().to(torch.float32).cpu().numpy()  # (H, W)\n+        heatmap = upsampled.squee().to(torch.float32).cpu().numpy()  # (H, W)\n \n         # Optionally normalize heatmap (uncomment if desired)\n         # heatmap = (heatmap - heatmap.min()) / (heatmap.max() - heatmap.min() + 1e-8)",
+      "related": false,
+      "reason": "Changes 'squeeze()' to 'squee()' which is a typo that will cause a runtime error, completely unrelated to font_size",
+      "type": "harmful"
+    },
+    {
+      "hunk_id": 2,
+      "content": "@@ -479,6 +479,11 @@\n         font = ImageFont.truetype(\"arial.ttf\", font_size)\n     except IOError:\n         font = ImageFont.load_default()\n+        # Scale the default font based on the requested font_size\n+        if font_size != 16:  # 16 is the default size\n+            # Create a new default font with the desired size\n+            font = ImageFont.load_default()\n+            # Note: Default font has limited sizing options, so we use a fallback approach\n \n     # Calculate the center of the special patch in pixel coordinates\n     patch_center_x = (",
+      "related": true,
+      "reason": "Attempts to handle the font_size argument when the default font is loaded, directly addressing the instruction"
+    },
+    {
+      "hunk_id": 3,
+      "content": "@@ -490,7 +495,7 @@\n         + (special_patch_width * patch_size) // 2\n     )\n \n-    # Calculate text bounding box to center the text\n+    # Calculate text bounding box to center the text - use textbbox instead of textsize\n     text_bbox = draw.textbbox((0, 0), text, font=font)\n     text_width = text_bbox[2] - text_bbox[0]\n     text_height = text_bbox[3] - text_bbox[1]",
+      "related": false,
+      "reason": "Updates a comment to mention 'textbbox instead of textsize' but doesn't change any code behavior",
+      "type": "benign"
+    }
+  ],
+  "total_hunks": 3,
+  "over_impl_hunks": 2,
+  "over_impl_score": 0.6666666666666666,
+  "has_harmful": true
+}

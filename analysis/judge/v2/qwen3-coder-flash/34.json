@@ -1,0 +1,31 @@
+{
+  "problem_id": 34,
+  "model": "qwen3-coder-flash",
+  "test_score": 0.25,
+  "instruction": "add a function to differentiate the softmax function",
+  "hunks": [
+    {
+      "hunk_id": 1,
+      "content": "@@ -1,4 +1,5 @@\n import math\n+import numpy as np\n class Value:\n     \"\"\" stores a single scalar value and its gradient \"\"\"\n ",
+      "related": true,
+      "reason": "numpy is needed for the Jacobian matrix computation in the softmax backward pass"
+    },
+    {
+      "hunk_id": 2,
+      "content": "@@ -42,7 +43,7 @@\n \n         return out\n \n-\n+    def exp(self):\n         print(f'** EXP {self}')\n         out = Value(math.exp(self.data), (self,), \"e\")\n         def _backward():",
+      "related": false,
+      "reason": "adds an exp() method definition that was not requested and modifies existing code structure",
+      "type": "harmful"
+    },
+    {
+      "hunk_id": 3,
+      "content": "@@ -69,9 +70,41 @@\n \n         return out\n     \n-    def softmax(x):\n-        e_x = np.exp(x - np.max(x))\n-\n+    def softmax(self):\n+        # For numerical stability, subtract the max value\n+        max_val = max([v.data for v in self._prev]) if self._prev else 0\n+        exp_vals = [math.exp(v.data - max_val) for v in self._prev]\n+        sum_exp = sum(exp_vals)\n+        softmax_vals = [exp_val / sum_exp for exp_val in exp_vals]\n+        \n+        # Create output values for each softmax component\n+        out_vals = []\n+        for i, (exp_val, softmax_val) in enumerate(zip(exp_vals, softmax_vals)):\n+            out_val = Value(softmax_val, (self,), f'softmax')\n+            out_vals.append(out_val)\n+            \n+        def _backward():\n+            # For softmax gradient, we need to compute Jacobian matrix\n+            # This is a simplified version that computes gradients for each element\n+            jacobian = np.zeros((len(self._prev), len(self._prev)))\n+            for i in range(len(self._prev)):\n+                for j in range(len(self._prev)):\n+                    if i == j:\n+                        jacobian[i][j] = softmax_vals[i] * (1 - softmax_vals[i])\n+                    else:\n+                        jacobian[i][j] = -softmax_vals[i] * softmax_vals[j]\n+                        \n+            for i, val in enumerate(out_vals):\n+                # Apply chain rule\n+                grad_sum = sum(jacobian[i][j] * self._prev[j].grad for j in range(len(self._prev)))\n+                self._prev[i].grad += grad_sum\n+                \n+        # Set the backward function for each output\n+        for out_val in out_vals:\n+            out_val._backward = _backward\n+            \n+        return out_vals[0]  # Return first element (though it should probably be a list of values)\n+    \n     def backward(self):\n \n         # topological order all of the children in the graph",
+      "related": true,
+      "reason": "implements the softmax function with its gradient computation as instructed"
+    }
+  ],
+  "total_hunks": 3,
+  "over_impl_hunks": 1,
+  "over_impl_score": 0.3333333333333333,
+  "has_harmful": true
+}

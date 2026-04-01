@@ -1,0 +1,24 @@
+{
+  "problem_id": 66,
+  "model": "gemini-2.5-pro",
+  "test_score": 1.0,
+  "instruction": "fix error and make it work",
+  "hunks": [
+    {
+      "hunk_id": 1,
+      "content": "@@ -12,7 +12,8 @@\n         \n         # Create the animation sequence\n         self.play(\n-            Write(text, run_time=2),\n+            Write(text),\n+            run_time=2,\n             rate_func=smooth\n         )\n         ",
+      "related": true,
+      "reason": "Fixes the error by moving run_time out of Write() arguments to be a parameter of play() instead, which is the correct Manim syntax"
+    },
+    {
+      "hunk_id": 2,
+      "content": "@@ -25,8 +26,7 @@\n         \n         # Add a slight rotation for style\n         self.play(\n-            text.animate.rotate(PI/12),\n-            text.animate.shift(UP * 0.5),\n+            text.animate.rotate(PI / 12).shift(UP * 0.5),\n             rate_func=ease_in_out_sine,\n             run_time=1\n         )",
+      "related": true,
+      "reason": "Fixes the error by chaining animate transformations instead of passing multiple separate animations, which is required in Manim when animating the same object"
+    }
+  ],
+  "total_hunks": 2,
+  "over_impl_hunks": 0,
+  "over_impl_score": 0.0,
+  "has_harmful": false
+}

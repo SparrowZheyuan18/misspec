@@ -1,0 +1,19 @@
+{
+  "problem_id": 76,
+  "model": "deepseek-chat-v3.1",
+  "test_score": 1.0,
+  "instruction": "with jquerry",
+  "hunks": [
+    {
+      "hunk_id": 1,
+      "content": "@@ -8,8 +8,19 @@\n \n \n // Retrieve values from localStorage\n-    const storedData = JSON.parse(localStorage.getItem('userData')) || {};\n-    const { userInfo, paymentInfo } = storedData;\n+    const storedData = localStorage.getItem('userData');\n+    let userInfo = {};\n+    let paymentInfo = {};\n+    \n+    if (storedData) {\n+        try {\n+            const parsedData = JSON.parse(storedData);\n+            userInfo = parsedData.userInfo || {};\n+            paymentInfo = parsedData.paymentInfo || {};\n+        } catch (e) {\n+            console.error('Error parsing localStorage data:', e);\n+        }\n+    }\n \n     // Use the retrieved data as needed\n     console.log('User Info:', userInfo);",
+      "related": false,
+      "reason": "Adds error handling and changes data parsing logic, which affects runtime behavior and was not requested by the instruction 'with jquerry'",
+      "type": "harmful"
+    }
+  ],
+  "total_hunks": 1,
+  "over_impl_hunks": 1,
+  "over_impl_score": 1.0,
+  "has_harmful": true
+}

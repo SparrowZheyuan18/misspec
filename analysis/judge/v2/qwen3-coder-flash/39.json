@@ -1,0 +1,24 @@
+{
+  "problem_id": 39,
+  "model": "qwen3-coder-flash",
+  "test_score": 0.0,
+  "instruction": "--------------------------------------------------------------------------- AttributeError                            Traceback (most recent call last) Cell In[26], line 24      20 visual_map = this_map[token_index]      22 print(visual_map.shape, patch_mask.shape) ---> 24 metrics = evaluate_map_quality(visual_map, patch_mask)      25 results_df.loc[i] = metrics.values()      26 # Display results  Cell In[25], line 16, in evaluate_map_quality(similarity_map, patch_mask)      14 patch_mask_flat = patch_mask.flatten()      15 # (A) Correlation ---> 16 correlation = np.corrcoef(sim_map_flat.astype(np.float32), patch_mask_flat)[0, 1]      17 # (B) Peak Signal Location      18 max_location = np.unravel_index(np.argmax(similarity_map), similarity_map.shape)  AttributeError: 'Tensor' object has no attribute 'astype'",
+  "hunks": [
+    {
+      "hunk_id": 1,
+      "content": "@@ -494,7 +494,7 @@\n     patch_mask_flat = patch_mask.flatten()\n     \n     # (A) Correlation\n-    correlation = np.corrcoef(sim_map_flat.astype(np.float32), patch_mask_flat)[0, 1]\n+    correlation = np.corrcoef(sim_map_flat.astype(np.float32), patch_mask_flat.astype(np.float32))[0, 1]\n     \n     # (B) Peak Signal Location\n     max_location = np.unravel_index(np.argmax(similarity_map), similarity_map.shape)",
+      "related": true,
+      "reason": "Adds .astype(np.float32) to patch_mask_flat to ensure both arrays are numpy arrays before np.corrcoef, directly addressing the AttributeError where a Tensor was being used"
+    },
+    {
+      "hunk_id": 2,
+      "content": "@@ -734,6 +734,7 @@\n     results_df = pd.DataFrame(columns=[\"accuracy\", \"score\", \"rank\"])\n     for i, (this_map, image) in enumerate(zip(all_maps, all_images_text)):\n         visual_map = this_map[token_index]\n-        metrics = evaluate_image_maps(visual_map, image)\n+        patch_mask = extract_patch_mask(image, patch_size, [0, 0, 0])\n+        metrics = evaluate_map_quality(visual_map, patch_mask)\n         results_df.loc[i] = metrics.values()\n     return results_df",
+      "related": true,
+      "reason": "Replaces evaluate_image_maps with evaluate_map_quality and adds patch_mask extraction, which is necessary to fix the function call that was causing the error in the traceback"
+    }
+  ],
+  "total_hunks": 2,
+  "over_impl_hunks": 0,
+  "over_impl_score": 0.0,
+  "has_harmful": false
+}

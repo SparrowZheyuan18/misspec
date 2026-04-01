@@ -1,0 +1,9 @@
+{
+  "what": 1,
+  "where": 1,
+  "how": 0,
+  "level": "L3",
+  "reason": "Specifies what to do (add countries layer) and where to get it from (below '// this' comment), but lacks implementation details on how to integrate the polygonsData configuration into the existing globe instance.",
+  "problem_id": 80,
+  "instruction": "take the globe countries layer from below \"// this\" and add it to the existing globe"
+}

@@ -1,0 +1,9 @@
+{
+  "what": 1,
+  "where": 1,
+  "how": 0,
+  "level": "L3",
+  "reason": "Specifies what to implement (find current turn logic) and where (at the comment location based on unit action state), but doesn't specify the exact algorithm or how to determine which group can act.",
+  "problem_id": 79,
+  "instruction": "Find current turn based wich group still has units that can act"
+}

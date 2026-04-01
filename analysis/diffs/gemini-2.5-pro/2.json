@@ -1,0 +1,14 @@
+{
+  "problem_id": 2,
+  "model": "gemini-2.5-pro",
+  "programming_language": "python",
+  "instruction": "add more input signals",
+  "original_code": "# generate a half adder module of verilog by python\n\n# verilog code\nverilog_code = \"\"\"\nmodule half_adder(a, b, c, sum, carry);\n    input a, b;\n    output c, sum, carry;\n    assign c = a ^ b;\n    assign sum = a & b;\n    assign carry = a & b;\nendmodule\n\"\"\"\n\n# verilog module name\nmodule_name = \"half_adder\"\n\n# verilog module input and output ports\ninput_ports = [\"a\", \"b\"]\noutput_ports = [\"c\", \"sum\", \"carry\"]\n\n# verilog module parameters\nparameters = [\"WIDTH\"]\n\n# verilog module parameters value\nparameter_values = [\"8\"]\n\n# verilog module body\nmodule_body = \"\"\"\n    input a, b;\n    output c, sum, carry;\n    assign c = a ^ b;\n    assign sum = a & b;\n    assign carry = a & b;\nendmodule\n\"\"\"\n\n# verilog module instantiation\nmodule_instantiation = \"\"\"\nhalf_adder half_adder_inst(\n    .a(a),\n    .b(b),\n    .c(c),\n    .sum(sum),\n    .carry(carry)\n);\n\"\"\"\n\n",
+  "generated_code": "# generate a half adder module of verilog by python\n\n# verilog code\nverilog_code = \"\"\"\nmodule half_adder(a, b, c, sum, carry);\n    input a, b;\n    output c, sum, carry;\n    assign c = a ^ b;\n    assign sum = a & b;\n    assign carry = a & b;\nendmodule\n\"\"\"\n\n# verilog module name\nmodule_name = \"half_adder\"\n\n# verilog module input and output ports\ninput_ports = [\"a\", \"b\"]\noutput_ports = [\"c\", \"sum\", \"carry\"]\n\n# verilog module parameters\nparameters = [\"WIDTH\"]\n\n# verilog module parameters value\nparameter_values = [\"8\"]\n\n# verilog module body\nmodule_body = \"\"\"\n    input a, b, cin;\n    output c, sum, carry;\n    assign c = a ^ b ^ cin;\n    assign sum = (a & b) | (b & cin) | (a & cin);\n    assign carry = (a & b) | (b & cin) | (a & cin);\nendmodule\n\"\"\"\n\n# verilog module instantiation\nmodule_instantiation = \"\"\"\nhalf_adder half_adder_inst(\n    .a(a),\n    .b(b),\n    .c(c),\n    .sum(sum),\n    .carry(carry)\n);\n\"\"\"",
+  "test_score": 1.0,
+  "diff": "--- original\n+++ generated\n@@ -26,11 +26,11 @@\n \n # verilog module body\n module_body = \"\"\"\n-    input a, b;\n+    input a, b, cin;\n     output c, sum, carry;\n-    assign c = a ^ b;\n-    assign sum = a & b;\n-    assign carry = a & b;\n+    assign c = a ^ b ^ cin;\n+    assign sum = (a & b) | (b & cin) | (a & cin);\n+    assign carry = (a & b) | (b & cin) | (a & cin);\n endmodule\n \"\"\"\n \n@@ -44,4 +44,3 @@\n     .carry(carry)\n );\n \"\"\"\n-",
+  "hunk_count": 2,
+  "added_lines": 4,
+  "removed_lines": 5,
+  "net_delta": -1
+}

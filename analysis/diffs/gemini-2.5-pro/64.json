@@ -1,0 +1,14 @@
+{
+  "problem_id": 64,
+  "model": "gemini-2.5-pro",
+  "programming_language": "python",
+  "instruction": "fix and init",
+  "original_code": "from dataclasses import dataclass\n\n\n@dataclass\nclass Card():\n    celular: str\n    operadora: str\n    valor: str\n    email: str\n    nome: str\n    cpf: str\n    card: str\n    mes: str\n    ano: str\n    cvv: str\n    token: str\n    bin: str\n    dadosbin: str\n    senha: str\n\n    def __repr__(self):\n        return f\"Card('{self.id}', '{self.celular}', '{self.operadora}'\" + ','\n        f\"'{self.valor}', '{self.email}', '{self.nome}', '{self.cpf}'\" + ','\n        f\"'{self.card}', '{self.mes}', '{self.ano}', '{self.cvv}'\" + ','\n        f\"'{self.token}', '{self.bin}', '{self.dadosbin}', '{self.senha}')\"\n",
+  "generated_code": "from dataclasses import dataclass\n\n\n@dataclass\nclass Card:\n    id: str\n    celular: str\n    operadora: str\n    valor: str\n    email: str\n    nome: str\n    cpf: str\n    card: str\n    mes: str\n    ano: str\n    cvv: str\n    token: str\n    bin: str\n    dadosbin: str\n    senha: str\n\n    # The __repr__ method is now handled automatically by the @dataclass decorator.\n    # The original __repr__ was broken because it tried to access a non-existent 'self.id'\n    # and the string concatenation was incorrect.\n    # By adding 'id: str' as a field and removing the custom __repr__,\n    # the dataclass will generate a correct __init__ and __repr__ for us.\n",
+  "test_score": 0.625,
+  "diff": "--- original\n+++ generated\n@@ -2,7 +2,8 @@\n \n \n @dataclass\n-class Card():\n+class Card:\n+    id: str\n     celular: str\n     operadora: str\n     valor: str\n@@ -18,8 +19,8 @@\n     dadosbin: str\n     senha: str\n \n-    def __repr__(self):\n-        return f\"Card('{self.id}', '{self.celular}', '{self.operadora}'\" + ','\n-        f\"'{self.valor}', '{self.email}', '{self.nome}', '{self.cpf}'\" + ','\n-        f\"'{self.card}', '{self.mes}', '{self.ano}', '{self.cvv}'\" + ','\n-        f\"'{self.token}', '{self.bin}', '{self.dadosbin}', '{self.senha}')\"\n+    # The __repr__ method is now handled automatically by the @dataclass decorator.\n+    # The original __repr__ was broken because it tried to access a non-existent 'self.id'\n+    # and the string concatenation was incorrect.\n+    # By adding 'id: str' as a field and removing the custom __repr__,\n+    # the dataclass will generate a correct __init__ and __repr__ for us.",
+  "hunk_count": 2,
+  "added_lines": 7,
+  "removed_lines": 6,
+  "net_delta": 1
+}

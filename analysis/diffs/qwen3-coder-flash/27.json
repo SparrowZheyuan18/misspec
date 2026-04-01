@@ -1,0 +1,14 @@
+{
+  "problem_id": 27,
+  "model": "qwen3-coder-flash",
+  "programming_language": "python",
+  "instruction": "update this code to use langchain instead",
+  "original_code": "from langchain_ollama.chat_models import ChatOllama\n\nimport json\n\nfrom ollama import Client\n\nclient = Client(host=\"http://localhost:11434\")\nwith open(\"Vuori_Final_Approval_2024_09_24.json\", \"r\") as file:\n    shap_values_json = json.load(file).get(\"shap_values\")\nwith open(\"system.prompt\", \"r\") as file:\n    sys_prompt = file.read().strip()\n\nprompt = f\"\"\"\n{shap_values_json}\n\"\"\"\n\nresponse = client.chat(\n    model=\"llama3.2\",\n    messages=[\n        {\"role\": \"system\", \"content\": sys_prompt},\n        {\"role\": \"user\", \"content\": prompt},\n    ],\n)\nprint(response[\"message\"][\"content\"])\n",
+  "generated_code": "from langchain_ollama.chat_models import ChatOllama\n\nimport json\n\nfrom ollama import Client\n\nchat = ChatOllama(model=\"llama3.2\", temperature=0)\nwith open(\"Vuori_Final_Approval_2024_09_24.json\", \"r\") as file:\n    shap_values_json = json.load(file).get(\"shap_values\")\nwith open(\"system.prompt\", \"r\") as file:\n    sys_prompt = file.read().strip()\n\nprompt = f\"\"\"\n{shap_values_json}\n\"\"\"\n\nresponse = chat.invoke([\n    (\"system\", sys_prompt),\n    (\"user\", prompt),\n])\nprint(response.content)",
+  "test_score": 1.0,
+  "diff": "--- original\n+++ generated\n@@ -4,7 +4,7 @@\n \n from ollama import Client\n \n-client = Client(host=\"http://localhost:11434\")\n+chat = ChatOllama(model=\"llama3.2\", temperature=0)\n with open(\"Vuori_Final_Approval_2024_09_24.json\", \"r\") as file:\n     shap_values_json = json.load(file).get(\"shap_values\")\n with open(\"system.prompt\", \"r\") as file:\n@@ -14,11 +14,8 @@\n {shap_values_json}\n \"\"\"\n \n-response = client.chat(\n-    model=\"llama3.2\",\n-    messages=[\n-        {\"role\": \"system\", \"content\": sys_prompt},\n-        {\"role\": \"user\", \"content\": prompt},\n-    ],\n-)\n-print(response[\"message\"][\"content\"])\n+response = chat.invoke([\n+    (\"system\", sys_prompt),\n+    (\"user\", prompt),\n+])\n+print(response.content)",
+  "hunk_count": 2,
+  "added_lines": 6,
+  "removed_lines": 9,
+  "net_delta": -3
+}

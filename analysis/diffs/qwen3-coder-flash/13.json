@@ -1,0 +1,14 @@
+{
+  "problem_id": 13,
+  "model": "qwen3-coder-flash",
+  "programming_language": "python",
+  "instruction": "An error occurred: Extra data: line 2 column 1 (char 101)",
+  "original_code": "import requests\n\ndef interact_with_local_llm(prompt, base_url=\"http://localhost:11434\"):\n    \"\"\"\n    Interact with a local LLM using the Ollama API.\n\n    :param prompt: The input prompt for the LLM.\n    :param base_url: The base URL of the Ollama API.\n    :return: The response from the LLM.\n    \"\"\"\n    endpoint = f\"{base_url}/api/generate\"\n    payload = {\n        \"model\": \"llama3.2:latest\",  # Replace with your model name\n        \"prompt\": prompt,\n        \"max_tokens\": 2048  # Adjust as needed\n    }\n    headers = {\n        \"Content-Type\": \"application/json\"\n    }\n    \n    try:\n        response = requests.post(endpoint, json=payload, headers=headers)\n        response.raise_for_status()\n        return response.json().get('response', '')\n    except requests.exceptions.RequestException as e:\n\n        return None\n\n# Example usage\nif __name__ == \"__main__\":\n    prompt = \"Hello, how are you?\"\n    response = interact_with_local_llm(prompt)\n    if response:\n        print(f\"LLM Response: {response}\")\n",
+  "generated_code": "import requests\n\ndef interact_with_local_llm(prompt, base_url=\"http://localhost:11434\"):\n    \"\"\"\n    Interact with a local LLM using the Ollama API.\n\n    :param prompt: The input prompt for the LLM.\n    :param base_url: The base URL of the Ollama API.\n    :return: The response from the LLM.\n    \"\"\"\n    endpoint = f\"{base_url}/api/generate\"\n    payload = {\n        \"model\": \"llama3.2:latest\",  # Replace with your model name\n        \"prompt\": prompt,\n        \"max_tokens\": 2048  # Adjust as needed\n    }\n    headers = {\n        \"Content-Type\": \"application/json\"\n    }\n    \n    try:\n        response = requests.post(endpoint, json=payload, headers=headers)\n        response.raise_for_status()\n        return response.json().get('response', '')\n    except requests.exceptions.RequestException as e:\n        print(f\"Error: {e}\")\n        return None\n\n# Example usage\nif __name__ == \"__main__\":\n    prompt = \"Hello, how are you?\"\n    response = interact_with_local_llm(prompt)\n    if response:\n        print(f\"LLM Response: {response}\")",
+  "test_score": 0.8333333333333334,
+  "diff": "--- original\n+++ generated\n@@ -23,7 +23,7 @@\n         response.raise_for_status()\n         return response.json().get('response', '')\n     except requests.exceptions.RequestException as e:\n-\n+        print(f\"Error: {e}\")\n         return None\n \n # Example usage",
+  "hunk_count": 1,
+  "added_lines": 1,
+  "removed_lines": 1,
+  "net_delta": 0
+}

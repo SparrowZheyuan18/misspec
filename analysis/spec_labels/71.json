@@ -1,0 +1,9 @@
+{
+  "what": 1,
+  "where": 0,
+  "how": 0,
+  "level": "L2",
+  "reason": "Clear that batching optimization is needed, but 'latter part' is vague (could be generation, decoding, checking, or multiple sections) and no specific batching strategy is provided.",
+  "problem_id": 71,
+  "instruction": "optimize the computation by better batching the latter part"
+}

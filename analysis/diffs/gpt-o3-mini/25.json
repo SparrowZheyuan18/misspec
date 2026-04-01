@@ -1,0 +1,14 @@
+{
+  "problem_id": 25,
+  "model": "gpt-o3-mini",
+  "programming_language": "python",
+  "instruction": "fix this code",
+  "original_code": "from langchain_ollama import ChatOllama\nfrom langchain_core.prompts.chat import ChatPromptTemplate\nimport json\n\n# Initialize the ChatOllama model\nchat_model = ChatOllama(model=\"llama3.2\", base_url=\"http://localhost:11434\")\n\n# Load SHAP values from JSON file\nwith open(\"Vuori_Final_Approval_2024_09_24.json\", \"r\") as file:\n    shap_values_json = json.load(file).get(\"shap_values\")\n\n# Load system prompt from file\nwith open(\"system.prompt\", \"r\") as file:\n    sys_prompt = file.read().strip()\n\n# Prepare the messages\ntemplate = ChatPromptTemplate([\n    (\"system\", sys_prompt),\n    (\"human\", \"{user_input}\"),\n])\n\n# Generate the response\nprompt_value = template.invoke(json.dumps(shap_values_json))\n\nchain = prompt_value | chat_model\n\n# Print the response\nchain.invoke()\n",
+  "generated_code": "from langchain_ollama import ChatOllama\nfrom langchain_core.prompts.chat import ChatPromptTemplate\nimport json\n\n# Initialize the ChatOllama model\nchat_model = ChatOllama(model=\"llama3.2\", base_url=\"http://localhost:11434\")\n\n# Load SHAP values from JSON file\nwith open(\"Vuori_Final_Approval_2024_09_24.json\", \"r\") as file:\n    shap_values_json = json.load(file).get(\"shap_values\")\n\n# Load system prompt from file\nwith open(\"system.prompt\", \"r\") as file:\n    sys_prompt = file.read().strip()\n\n# Prepare the messages\ntemplate = ChatPromptTemplate([\n    (\"system\", sys_prompt),\n    (\"human\", \"{user_input}\"),\n])\n\n# Generate the prompt text using the SHAP values as user input\nprompt_text = template.format(user_input=json.dumps(shap_values_json))\n\n# Generate the response by sending the prompt to the chat model\nresponse = chat_model.invoke(prompt_text)\n\n# Print the response\nprint(response)",
+  "test_score": 0.6666666666666666,
+  "diff": "--- original\n+++ generated\n@@ -19,10 +19,11 @@\n     (\"human\", \"{user_input}\"),\n ])\n \n-# Generate the response\n-prompt_value = template.invoke(json.dumps(shap_values_json))\n+# Generate the prompt text using the SHAP values as user input\n+prompt_text = template.format(user_input=json.dumps(shap_values_json))\n \n-chain = prompt_value | chat_model\n+# Generate the response by sending the prompt to the chat model\n+response = chat_model.invoke(prompt_text)\n \n # Print the response\n-chain.invoke()\n+print(response)",
+  "hunk_count": 1,
+  "added_lines": 5,
+  "removed_lines": 4,
+  "net_delta": 1
+}

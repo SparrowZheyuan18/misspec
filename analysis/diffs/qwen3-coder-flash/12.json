@@ -1,0 +1,14 @@
+{
+  "problem_id": 12,
+  "model": "qwen3-coder-flash",
+  "programming_language": "python",
+  "instruction": "create a column name `Frequency` put `117` on every row that has `E16` in `EventId`",
+  "original_code": "import pandas as pd\n\ndef create_column(df):\n    ",
+  "generated_code": "import pandas as pd\n\ndef create_column(df):\n    df['Frequency'] = df['EventId'].apply(lambda x: 117 if x == 'E16' else None)",
+  "test_score": 1.0,
+  "diff": "--- original\n+++ generated\n@@ -1,4 +1,4 @@\n import pandas as pd\n \n def create_column(df):\n-    \n+    df['Frequency'] = df['EventId'].apply(lambda x: 117 if x == 'E16' else None)",
+  "hunk_count": 1,
+  "added_lines": 1,
+  "removed_lines": 1,
+  "net_delta": 0
+}

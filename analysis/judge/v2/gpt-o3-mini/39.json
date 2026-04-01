@@ -1,0 +1,25 @@
+{
+  "problem_id": 39,
+  "model": "gpt-o3-mini",
+  "test_score": 0.0,
+  "instruction": "--------------------------------------------------------------------------- AttributeError                            Traceback (most recent call last) Cell In[26], line 24      20 visual_map = this_map[token_index]      22 print(visual_map.shape, patch_mask.shape) ---> 24 metrics = evaluate_map_quality(visual_map, patch_mask)      25 results_df.loc[i] = metrics.values()      26 # Display results  Cell In[25], line 16, in evaluate_map_quality(similarity_map, patch_mask)      14 patch_mask_flat = patch_mask.flatten()      15 # (A) Correlation ---> 16 correlation = np.corrcoef(sim_map_flat.astype(np.float32), patch_mask_flat)[0, 1]      17 # (B) Peak Signal Location      18 max_location = np.unravel_index(np.argmax(similarity_map), similarity_map.shape)  AttributeError: 'Tensor' object has no attribute 'astype'",
+  "hunks": [
+    {
+      "hunk_id": 1,
+      "content": "@@ -494,7 +494,10 @@\n     patch_mask_flat = patch_mask.flatten()\n     \n     # (A) Correlation\n-    correlation = np.corrcoef(sim_map_flat.astype(np.float32), patch_mask_flat)[0, 1]\n+    correlation = np.corrcoef(\n+        sim_map_flat.detach().cpu().numpy().astype(np.float32),\n+        patch_mask_flat.detach().cpu().numpy()\n+    )[0, 1]\n     \n     # (B) Peak Signal Location\n     max_location = np.unravel_index(np.argmax(similarity_map), similarity_map.shape)",
+      "related": true,
+      "reason": "Directly fixes the AttributeError by converting PyTorch tensors to NumPy arrays before calling astype(), which is the core issue in the error traceback"
+    },
+    {
+      "hunk_id": 2,
+      "content": "@@ -734,6 +737,8 @@\n     results_df = pd.DataFrame(columns=[\"accuracy\", \"score\", \"rank\"])\n     for i, (this_map, image) in enumerate(zip(all_maps, all_images_text)):\n         visual_map = this_map[token_index]\n-        metrics = evaluate_image_maps(visual_map, image)\n+        print(visual_map.shape, extract_patch_mask(image, patch_size).shape)\n+        patch_mask = extract_patch_mask(image, patch_size)\n+        metrics = evaluate_map_quality(visual_map, patch_mask)\n         results_df.loc[i] = metrics.values()\n     return results_df",
+      "related": false,
+      "reason": "Changes the function call from evaluate_image_maps to evaluate_map_quality and adds debug print statement, which modifies runtime behavior beyond fixing the tensor conversion issue",
+      "type": "harmful"
+    }
+  ],
+  "total_hunks": 2,
+  "over_impl_hunks": 1,
+  "over_impl_score": 0.5,
+  "has_harmful": true
+}

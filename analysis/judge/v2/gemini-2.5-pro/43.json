@@ -1,0 +1,18 @@
+{
+  "problem_id": 43,
+  "model": "gemini-2.5-pro",
+  "test_score": 1.0,
+  "instruction": "do not use R style, use python style",
+  "hunks": [
+    {
+      "hunk_id": 1,
+      "content": "@@ -11,8 +11,23 @@\n df = pd.DataFrame(data)\n \n # Perform ANOVA analysis\n-model = ols('Cost ~ Brand', data=df).fit()\n-anova_table = sm.stats.anova_lm(model, typ=2)\n+# Prepare the data for the model in a Pythonic way (without R-style formulas)\n+y = df['Cost']\n+X = pd.get_dummies(df['Brand'], drop_first=True, dtype=float)\n+X = sm.add_constant(X)\n+\n+# Fit the Ordinary Least Squares model using the array-based API\n+model = sm.OLS(y, X).fit()\n+\n+# Manually construct the ANOVA table from the model's results\n+# This replicates the output of anova_lm for a one-way ANOVA\n+anova_table = pd.DataFrame({\n+    'df': [model.df_model, model.df_resid],\n+    'sum_sq': [model.ess, model.ssr],\n+    'mean_sq': [model.mse_model, model.mse_resid],\n+    'F': [model.fvalue, float('nan')],\n+    'PR(>F)': [model.f_pvalue, float('nan')]\n+}, index=['Brand', 'Residual'])\n \n # Print the ANOVA table\n print(anova_table)",
+      "related": true,
+      "reason": "This hunk replaces R-style formula syntax ('Cost ~ Brand') with Python-style array-based API using pd.get_dummies and sm.OLS, directly implementing the instruction to use Python style instead of R style"
+    }
+  ],
+  "total_hunks": 1,
+  "over_impl_hunks": 0,
+  "over_impl_score": 0.0,
+  "has_harmful": false
+}

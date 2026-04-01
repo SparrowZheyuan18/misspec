@@ -1,0 +1,9 @@
+{
+  "what": 1,
+  "where": 0,
+  "how": 0,
+  "level": "L2",
+  "reason": "Clear that expected_max should be normalized to [0,1], but no indication of where this variable is computed or how to perform the normalization.",
+  "problem_id": 107,
+  "instruction": "normalize expected_max to be between 0 to 1"
+}

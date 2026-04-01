@@ -1,0 +1,9 @@
+{
+  "what": 1,
+  "where": 0,
+  "how": 0,
+  "level": "L2",
+  "reason": "Clear what needs to be created (a dictionary lookup program with character-based search), but no existing code to modify and no specific implementation details about data source or search algorithm.",
+  "problem_id": 23,
+  "instruction": "A PROGRAM that looks up the english dictionary and the user can ask for a work with N characters. The program will print 10 words with this number of characters"
+}

@@ -1,0 +1,9 @@
+{
+  "what": 1,
+  "where": 1,
+  "how": 1,
+  "level": "L3",
+  "reason": "Specifies what to change (make Sprite fill MockChild container), where (the Sprite component with spriteName='PortraitAlfonse'), and how (fit to width/height with overflow hidden via CSS).",
+  "problem_id": 81,
+  "instruction": "The following is the CSS style of the React component:  ```css .characterTable {     display: grid;     grid-template-columns: auto 1fr 1fr;     grid-template-rows: 1fr;     gap: 0px;     width: 100%;     max-width: 800px;     margin: 0 auto;     isolation: isolate; }  .characterCell {     display: flex;     flex-direction: column;     gap: 0px;     overflow: hidden; }  .characterHeader {     font-size: 20px;     font-weight: bold;     margin-bottom: 8px; }  .characterLevel {     font-size: 16px;     font-weight: bold;     margin-bottom: 8px; }  .statContainer {     position: relative;     display: inline-block;     width: 100%;     height: 100%;     background-size: cover;     background-position: center;     z-index: 0;     margin-bottom: 0; }  .statText {     position: absolute;     top: 50%;     left: 50%;     transform: translate(-50%, -50%);     width: 100%;     height: 100%;     display: flex;     align-items: center;     justify-content: center;     text-align: center;     font-size: 16px;     color: white;     font-weight: bold;     z-index: 1; }  .Sprite[spriteName=\"PortraitAlfonse\"] { /*This selector targets the specific sprite*/     display: flex;     align-items: center;     padding-left: 8px;     box-sizing: border-box;     width: 20vw;     height: 40px;     min-width: 144px; /* 720 * 0.2 */     min-height: 204.8px; /* 1280 * 0.16 */ } ```  Please make the component <Sprite spriteName=\"PortraitAlfonse\"> to fill inside the <MockChild componentName=\"CharacterStatPortrait\" characterName=\"Alfonse\" />, fit to width or height and the rest overflow hidden."
+}

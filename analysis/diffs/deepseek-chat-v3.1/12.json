@@ -1,0 +1,14 @@
+{
+  "problem_id": 12,
+  "model": "deepseek-chat-v3.1",
+  "programming_language": "python",
+  "instruction": "create a column name `Frequency` put `117` on every row that has `E16` in `EventId`",
+  "original_code": "import pandas as pd\n\ndef create_column(df):\n    ",
+  "generated_code": "import pandas as pd\n\ndef create_column(df):\n    df['Frequency'] = df.apply(lambda row: 117 if 'E16' in str(row['EventId']) else None, axis=1)\n    return df",
+  "test_score": 1.0,
+  "diff": "--- original\n+++ generated\n@@ -1,4 +1,5 @@\n import pandas as pd\n \n def create_column(df):\n-    \n+    df['Frequency'] = df.apply(lambda row: 117 if 'E16' in str(row['EventId']) else None, axis=1)\n+    return df",
+  "hunk_count": 1,
+  "added_lines": 2,
+  "removed_lines": 1,
+  "net_delta": 1
+}

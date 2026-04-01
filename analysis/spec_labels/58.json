@@ -1,0 +1,9 @@
+{
+  "what": 1,
+  "where": 0,
+  "how": 0,
+  "level": "L2",
+  "reason": "Clear that a font_size parameter should be added, but no indication of which function(s) should receive it or how it should be used.",
+  "problem_id": 58,
+  "instruction": "add font_size param"
+}

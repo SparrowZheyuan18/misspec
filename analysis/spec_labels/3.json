@@ -1,0 +1,9 @@
+{
+  "what": 1,
+  "where": 0,
+  "how": 0,
+  "level": "L2",
+  "reason": "Clear that a prime-checking function should be added, but no specific location in the codebase is indicated and no algorithm or implementation approach is specified.",
+  "problem_id": 3,
+  "instruction": "add a function to check for primes"
+}

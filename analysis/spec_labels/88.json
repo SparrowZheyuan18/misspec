@@ -1,0 +1,9 @@
+{
+  "what": 1,
+  "where": 1,
+  "how": 0,
+  "level": "L3",
+  "reason": "Specifies what (make methods async) and where (class methods), but lacks implementation details like which async library to use or how to handle blocking I/O operations.",
+  "problem_id": 88,
+  "instruction": "\u043f\u0435\u0440\u0435\u043f\u0438\u0448\u0438, \u0447\u0442\u043e\u0431\u044b \u043c\u0435\u0442\u043e\u0434\u044b \u043a\u043b\u0430\u0441\u0441\u0430 \u0441\u0442\u0430\u043b\u0438 \u0430\u0441\u0438\u043d\u0445\u0440\u043e\u043d\u043d\u044b\u043c\u0438"
+}

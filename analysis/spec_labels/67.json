@@ -1,0 +1,9 @@
+{
+  "what": 1,
+  "where": 1,
+  "how": 1,
+  "level": "L3",
+  "reason": "Specifies what to change (replace list storage with rolling means), where (format_hard_results and format_soft_results lists), and how (compute rolling means instead of extending lists).",
+  "problem_id": 67,
+  "instruction": "instead of storing format results in lists, compute rolling means"
+}

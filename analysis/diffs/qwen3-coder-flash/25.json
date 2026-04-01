@@ -1,0 +1,14 @@
+{
+  "problem_id": 25,
+  "model": "qwen3-coder-flash",
+  "programming_language": "python",
+  "instruction": "fix this code",
+  "original_code": "from langchain_ollama import ChatOllama\nfrom langchain_core.prompts.chat import ChatPromptTemplate\nimport json\n\n# Initialize the ChatOllama model\nchat_model = ChatOllama(model=\"llama3.2\", base_url=\"http://localhost:11434\")\n\n# Load SHAP values from JSON file\nwith open(\"Vuori_Final_Approval_2024_09_24.json\", \"r\") as file:\n    shap_values_json = json.load(file).get(\"shap_values\")\n\n# Load system prompt from file\nwith open(\"system.prompt\", \"r\") as file:\n    sys_prompt = file.read().strip()\n\n# Prepare the messages\ntemplate = ChatPromptTemplate([\n    (\"system\", sys_prompt),\n    (\"human\", \"{user_input}\"),\n])\n\n# Generate the response\nprompt_value = template.invoke(json.dumps(shap_values_json))\n\nchain = prompt_value | chat_model\n\n# Print the response\nchain.invoke()\n",
+  "generated_code": "from langchain_ollama import ChatOllama\nfrom langchain_core.prompts.chat import ChatPromptTemplate\nimport json\n\n# Initialize the ChatOllama model\nchat_model = ChatOllama(model=\"llama3.2\", base_url=\"http://localhost:11434\")\n\n# Load SHAP values from JSON file\nwith open(\"Vuori_Final_Approval_2024_09_24.json\", \"r\") as file:\n    shap_values_json = json.load(file).get(\"shap_values\")\n\n# Load system prompt from file\nwith open(\"system.prompt\", \"r\") as file:\n    sys_prompt = file.read().strip()\n\n# Prepare the messages\ntemplate = ChatPromptTemplate([\n    (\"system\", sys_prompt),\n    (\"human\", \"{user_input}\"),\n])\n\n# Generate the response\nprompt_value = template.invoke({\"user_input\": json.dumps(shap_values_json)})\n\nchain = prompt_value | chat_model\n\n# Print the response\nresponse = chain.invoke()\nprint(response.content)",
+  "test_score": 1.0,
+  "diff": "--- original\n+++ generated\n@@ -20,9 +20,10 @@\n ])\n \n # Generate the response\n-prompt_value = template.invoke(json.dumps(shap_values_json))\n+prompt_value = template.invoke({\"user_input\": json.dumps(shap_values_json)})\n \n chain = prompt_value | chat_model\n \n # Print the response\n-chain.invoke()\n+response = chain.invoke()\n+print(response.content)",
+  "hunk_count": 1,
+  "added_lines": 3,
+  "removed_lines": 2,
+  "net_delta": 1
+}

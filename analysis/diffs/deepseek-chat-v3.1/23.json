@@ -1,0 +1,14 @@
+{
+  "problem_id": 23,
+  "model": "deepseek-chat-v3.1",
+  "programming_language": "python",
+  "instruction": "A PROGRAM that looks up the english dictionary and the user can ask for a work with N characters. The program will print 10 words with this number of characters",
+  "original_code": "",
+  "generated_code": "import nltk\nfrom nltk.corpus import words\n\ndef main():\n    # Download the words corpus if not already available\n    try:\n        nltk.data.find('corpora/words')\n    except LookupError:\n        nltk.download('words')\n    \n    # Get word list\n    word_list = words.words()\n    \n    # Get user input for number of characters\n    try:\n        num_chars = int(input(\"Enter the number of characters for the words you want to find: \"))\n        if num_chars <= 0:\n            print(\"Please enter a positive number.\")\n            return\n    except ValueError:\n        print(\"Please enter a valid number.\")\n        return\n    \n    # Filter words with exactly the specified number of characters\n    filtered_words = [word for word in word_list if len(word) == num_chars and word.isalpha()]\n    \n    # Print up to 10 words\n    print(f\"\\nFound {len(filtered_words)} words with {num_chars} characters:\")\n    for i, word in enumerate(filtered_words[:10]):\n        print(f\"{i+1}. {word}\")\n    \n    if len(filtered_words) == 0:\n        print(\"No words found with that number of characters.\")\n\nif __name__ == \"__main__\":\n    main()",
+  "test_score": 0.0,
+  "diff": "--- original\n+++ generated\n@@ -0,0 +1,36 @@\n+import nltk\n+from nltk.corpus import words\n+\n+def main():\n+    # Download the words corpus if not already available\n+    try:\n+        nltk.data.find('corpora/words')\n+    except LookupError:\n+        nltk.download('words')\n+    \n+    # Get word list\n+    word_list = words.words()\n+    \n+    # Get user input for number of characters\n+    try:\n+        num_chars = int(input(\"Enter the number of characters for the words you want to find: \"))\n+        if num_chars <= 0:\n+            print(\"Please enter a positive number.\")\n+            return\n+    except ValueError:\n+        print(\"Please enter a valid number.\")\n+        return\n+    \n+    # Filter words with exactly the specified number of characters\n+    filtered_words = [word for word in word_list if len(word) == num_chars and word.isalpha()]\n+    \n+    # Print up to 10 words\n+    print(f\"\\nFound {len(filtered_words)} words with {num_chars} characters:\")\n+    for i, word in enumerate(filtered_words[:10]):\n+        print(f\"{i+1}. {word}\")\n+    \n+    if len(filtered_words) == 0:\n+        print(\"No words found with that number of characters.\")\n+\n+if __name__ == \"__main__\":\n+    main()",
+  "hunk_count": 1,
+  "added_lines": 36,
+  "removed_lines": 0,
+  "net_delta": 36
+}

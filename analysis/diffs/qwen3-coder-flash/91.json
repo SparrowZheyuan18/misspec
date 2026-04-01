@@ -1,0 +1,14 @@
+{
+  "problem_id": 91,
+  "model": "qwen3-coder-flash",
+  "programming_language": "python",
+  "instruction": "whats wrong?",
+  "original_code": "import os\n# import hashlib\n# import base64\n\nproject_name = \"CheckerKMV\"\n\n\ndef createLicense(secretKey: str) -> None:\n    # Caminho para a pasta do projeto em %appdata%/Local\n    appdata_path = os.path.join(os.environ[\"APPDATA\"], project_name)\n\n    if not os.path.exists(appdata_path):\n        os.makedirs(appdata_path)\n\n    with open(os.path.join(appdata_path, \"license.dat\"), \"wb\") as f:\n        f.write(b\"\" + secretKey)\n",
+  "generated_code": "import os\n# import hashlib\n# import base64\n\nproject_name = \"CheckerKMV\"\n\n\ndef createLicense(secretKey: str) -> None:\n    # Caminho para a pasta do projeto em %appdata%/Local\n    appdata_path = os.path.join(os.environ[\"APPDATA\"], project_name)\n\n    if not os.path.exists(appdata_path):\n        os.makedirs(appdata_path)\n\n    with open(os.path.join(appdata_path, \"license.dat\"), \"wb\") as f:\n        f.write(secretKey.encode('utf-8'))",
+  "test_score": 1.0,
+  "diff": "--- original\n+++ generated\n@@ -13,4 +13,4 @@\n         os.makedirs(appdata_path)\n \n     with open(os.path.join(appdata_path, \"license.dat\"), \"wb\") as f:\n-        f.write(b\"\" + secretKey)\n+        f.write(secretKey.encode('utf-8'))",
+  "hunk_count": 1,
+  "added_lines": 1,
+  "removed_lines": 1,
+  "net_delta": 0
+}

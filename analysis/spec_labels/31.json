@@ -1,0 +1,9 @@
+{
+  "what": 1,
+  "where": 0,
+  "how": 1,
+  "level": "L3",
+  "reason": "Specifies what to add (a button) and how it should behave (change background to random color), but doesn't specify where in the toolbar to place it.",
+  "problem_id": 31,
+  "instruction": "add a button that changes the background to a random color"
+}

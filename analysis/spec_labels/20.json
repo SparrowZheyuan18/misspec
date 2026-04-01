@@ -1,0 +1,9 @@
+{
+  "what": 0,
+  "where": 0,
+  "how": 0,
+  "level": "L1",
+  "reason": "Generic request for 'improvements' with no indication of what aspects to improve, where, or how.",
+  "problem_id": 20,
+  "instruction": "provide improvements to the following code"
+}

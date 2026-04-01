@@ -1,0 +1,9 @@
+{
+  "what": 1,
+  "where": 1,
+  "how": 0,
+  "level": "L3",
+  "reason": "Specifies what to change (remove executor) and where (the executor import and start_polling call), but doesn't specify how to replace it with the new aiogram API pattern.",
+  "problem_id": 15,
+  "instruction": "\u043f\u0435\u0440\u0435\u043f\u0438\u0448\u0438 \u0431\u0435\u0437 executor, \u0442\u0430\u043a \u043a\u0430\u043a \u0432 \u043d\u043e\u0432\u043e\u0439 \u0432\u0435\u0440\u0441\u0438\u0438 aiogram \u043e\u043d \u043f\u043e\u0442\u0435\u0440\u044f\u043b \u0430\u043a\u0442\u0443\u0430\u043b\u044c\u043d\u043e\u0441\u0442\u044c"
+}

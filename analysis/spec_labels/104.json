@@ -1,0 +1,9 @@
+{
+  "what": 0,
+  "where": 0,
+  "how": 0,
+  "level": "L1",
+  "reason": "The instruction 'fix bugs' is completely generic with no indication of what bugs exist, where they are located, or how to fix them.",
+  "problem_id": 104,
+  "instruction": "fix bugs"
+}

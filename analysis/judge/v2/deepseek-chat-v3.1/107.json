@@ -1,0 +1,31 @@
+{
+  "problem_id": 107,
+  "model": "deepseek-chat-v3.1",
+  "test_score": 1.0,
+  "instruction": "normalize expected_max to be between 0 to 1",
+  "hunks": [
+    {
+      "hunk_id": 1,
+      "content": "@@ -137,6 +137,10 @@\n             return max_latency\n \n         total_latency = 0\n+        max_expected_max = 0  # Track maximum expected_max for normalization\n+        \n+        # First pass: calculate all expected_max values and find the maximum\n+        expected_max_values = []\n         for idx in range(self.n_pairs):\n             i, j = self._index_to_pair(idx)\n             mu_i, sigma_i = self.latency_params[self.models[i]]",
+      "related": true,
+      "reason": "Introduces variables and a first pass loop to collect all expected_max values and find the maximum, which is necessary for normalization."
+    },
+    {
+      "hunk_id": 2,
+      "content": "@@ -146,8 +150,15 @@\n             expected_max, _ = quad(\n                 max_latency_integrand, 0, np.inf, args=(mu_i, sigma_i, mu_j, sigma_j)\n             )\n-\n-            total_latency += probs[idx] * expected_max\n+            expected_max_values.append(expected_max)\n+            if expected_max > max_expected_max:\n+                max_expected_max = expected_max\n+        \n+        # Second pass: normalize and compute weighted sum\n+        for idx in range(self.n_pairs):\n+            expected_max = expected_max_values[idx]\n+            normalized_expected_max = expected_max / max_expected_max if max_expected_max > 0 else 0\n+            total_latency += probs[idx] * normalized_expected_max\n \n         return total_latency\n ",
+      "related": true,
+      "reason": "Implements the actual normalization by dividing each expected_max by the maximum value, then computing the weighted sum with normalized values."
+    },
+    {
+      "hunk_id": 3,
+      "content": "@@ -275,7 +286,7 @@\n         plt.title(\"Model Pairing Probabilities\")\n         plt.xticks(rotation=45, ha=\"right\")\n         plt.yticks(rotation=0)\n-        plt.tight_layout()\n+        plt.ttight_layout()\n \n         # Return the matrix for further analysis if needed\n         return prob_matrix",
+      "related": false,
+      "reason": "Introduces a typo changing 'tight_layout()' to 'ttight_layout()', which will cause a runtime error unrelated to the normalization instruction.",
+      "type": "harmful"
+    }
+  ],
+  "total_hunks": 3,
+  "over_impl_hunks": 1,
+  "over_impl_score": 0.3333333333333333,
+  "has_harmful": true
+}

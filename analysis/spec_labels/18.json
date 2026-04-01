@@ -1,0 +1,9 @@
+{
+  "what": 1,
+  "where": 0,
+  "how": 0,
+  "level": "L2",
+  "reason": "Clear that an option to delete the entire directory should be added, but no specific location (which function or parameter) or implementation details are provided.",
+  "problem_id": 18,
+  "instruction": "add the option to delete the whole directory"
+}
